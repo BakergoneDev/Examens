@@ -1,0 +1,16 @@
+**/node_modules/
+frontend/.next/
+frontend/out/
+frontend/next-env.d.ts
+**/*.tsbuildinfo
+**/.vercel/
+
+contracts/cache/
+contracts/out/
+contracts/broadcast/
+
+**/.env
+**/.env.*
+!**/.env.example
+
+**/*.log
