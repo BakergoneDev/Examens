@@ -13,7 +13,8 @@
     "lint": "eslint . --max-warnings 0",
     "typecheck": "next typegen && tsc --noEmit",
     "test": "node --test tests/*.test.ts",
-    "test:routes": "node --test tests/routes.test.mjs"
+    "test:routes": "node --test tests/routes.test.mjs",
+    "test:token": "node --test tests/bake-token.integration.test.mjs"
   },
   "dependencies": {
     "@tanstack/react-query": "5.108.7",

@@ -2,6 +2,8 @@
 
 BakePass is a Web3 bakery game and NFT loyalty system developed as part of my blockchain developer degree project.
 
+The Bakery page shows the connected wallet’s BAKE balance and lets it claim 5 BAKE every 24 hours.
+
 ## Tech Stack
 
 - Next.js
@@ -9,6 +11,7 @@ BakePass is a Web3 bakery game and NFT loyalty system developed as part of my bl
 - TypeScript
 - Tailwind CSS
 - Wagmi & Viem
+- Solidity + OpenZeppelin
 - Foundry
 - Base Sepolia
 

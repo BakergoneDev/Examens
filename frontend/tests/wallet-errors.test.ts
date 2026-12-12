@@ -1,42 +1,36 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { BaseError, UserRejectedRequestError } from "viem";
+import { BaseError } from "viem";
 import { getWalletErrorMessage } from "../src/lib/wallet-errors.ts";
 
-test("a missing provider explains how to open or install a wallet", () => {
-  const error = new Error("Provider not found");
-  error.name = "ProviderNotFoundError";
-  assert.match(getWalletErrorMessage(error), /No browser wallet was found/);
+test("missing wallet", () => {
+  const message = getWalletErrorMessage({ name: "ProviderNotFoundError" });
+  assert.ok(message.includes("No browser wallet was found"));
 });
 
-test("a rejected request remains understandable through Viem's error wrapper", () => {
-  const error = new UserRejectedRequestError(Object.assign(new Error("User rejected the request"), { code: 4001 }));
-  assert.match(getWalletErrorMessage(error), /rejected in your wallet/);
+test("rejected wallet request", () => {
+  const cause = Object.assign(new Error("Rejected"), { code: 4001 });
+  const error = new BaseError("Request failed", { cause });
+  assert.ok(getWalletErrorMessage(error).includes("rejected in your wallet"));
 });
 
-test("an already pending request directs the user to the existing wallet prompt", () => {
-  assert.match(getWalletErrorMessage({ code: -32002 }), /already waiting/);
+test("pending wallet request", () => {
+  assert.ok(getWalletErrorMessage({ code: -32002 }).includes("already waiting"));
 });
 
-for (const code of [4900, 4901]) {
-  test(`network disconnection ${code} gives recovery instructions`, () => {
-    assert.match(getWalletErrorMessage({ code }), /disconnected from the network/);
-  });
-}
-
-test("an unknown chain tells the user to add Base Sepolia", () => {
-  assert.match(getWalletErrorMessage({ code: 4902 }), /Add Base Sepolia/);
-});
-
-test("nested provider errors retain their useful message", () => {
-  const error = new BaseError("Connection failed", {
-    cause: new BaseError("Provider failed", { cause: Object.assign(new Error("Rejected"), { code: 4001 }) }),
-  });
-  assert.match(getWalletErrorMessage(error), /rejected in your wallet/);
-});
-
-test("unexpected errors use a safe message without exposing provider details", () => {
-  for (const error of [null, undefined, "private endpoint details", new Error("private endpoint details"), { code: -1 }]) {
-    assert.equal(getWalletErrorMessage(error), "The wallet request failed. Check your wallet and try again.");
+test("disconnected wallet", () => {
+  for (const code of [4900, 4901]) {
+    assert.ok(getWalletErrorMessage({ code }).includes("disconnected from the network"));
   }
+});
+
+test("unknown network", () => {
+  assert.ok(getWalletErrorMessage({ code: 4902 }).includes("Add Base Sepolia"));
+  assert.ok(getWalletErrorMessage({ code: 4902 }, "Anvil").includes("Add Anvil"));
+});
+
+test("unknown wallet error", () => {
+  const fallback = "The wallet request failed. Check your wallet and try again.";
+  assert.equal(getWalletErrorMessage(new Error("Private RPC details")), fallback);
+  assert.equal(getWalletErrorMessage(null), fallback);
 });

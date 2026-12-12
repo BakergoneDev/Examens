@@ -8,6 +8,7 @@ frontend/next-env.d.ts
 contracts/cache/
 contracts/out/
 contracts/broadcast/
+contracts/lib/
 
 **/.env
 **/.env.*

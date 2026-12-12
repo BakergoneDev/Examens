@@ -37,3 +37,75 @@ I moved Issue #1 from In progress to In review and then to Done on my GitHub pro
 ![Issue #1 in review](screenshots/issue-1/issue-1-board-in-review.png)
 
 ![Issue #1 done](screenshots/issue-1/issue-1-board-done.png)
+
+### December 11, 2026 – The BAKE faucet
+
+Just me trying to finish my degree project. I promise this is my calm face.
+
+![Typing at my desk with headphones on](screenshots/issue-02/headset-amstaff.gif)
+
+I moved Issue #2 to In progress on my project board.
+
+![Issue #2 in progress on the project board](screenshots/issue-02/board-in-progress.png)
+
+I chose to start the faucet with 10,000 BAKE. Each claim takes 5 BAKE from that reserve, so the total supply stays the same.
+
+The faucet is now on the Bakery page. The local Anvil tests passed, including a second claim getting rejected when the same wallet tried again straight away.
+
+I tested the faucet in Firefox with MetaMask on local Anvil. I opened the Bakery page and connected my test wallet.
+
+![Bakery before connecting the wallet](screenshots/issue-02/bakery-disconnected.png)
+
+![MetaMask asking to connect to the local Bakery page](screenshots/issue-02/wallet-connection-request.png)
+
+Bakery showed “Wrong network”, so I switched to Anvil.
+
+![Bakery offering to switch to Anvil](screenshots/issue-02/bakery-wrong-network.png)
+
+![Anvil in the MetaMask network list](screenshots/issue-02/wallet-network-selection.png)
+
+My test wallet had 0 ETH on Anvil. Once it had 10 local test ETH for gas, I could try the faucet.
+
+![Test wallet with 0 ETH on Anvil](screenshots/issue-02/anvil-wallet-before-funding.png)
+
+![Test wallet with 10 local ETH and a Bakery balance of 0 BAKE](screenshots/issue-02/anvil-wallet-funded.png)
+
+I rejected the first request in MetaMask. Bakery showed “Request rejected.” and my balance stayed at 0 BAKE.
+
+![MetaMask asking me to confirm the faucet claim](screenshots/issue-02/faucet-transaction-request.png)
+
+![Bakery showing the rejected request and a balance of 0 BAKE](screenshots/issue-02/faucet-rejected.png)
+
+I tried again and received 5 BAKE.
+
+![Bakery after claiming 5 BAKE](screenshots/issue-02/faucet-claimed.png)
+
+After I reloaded the page, the balance and next claim time were still there, and the claim button stayed disabled.
+
+![Balance and next claim time after reloading Bakery](screenshots/issue-02/faucet-after-reload.png)
+
+I moved Issue #2 to In review and then to Done.
+
+![Issue #2 in review](screenshots/issue-02/board-in-review.png)
+
+![Issue #2 done](screenshots/issue-02/board-done.png)
+
+### December 12, 2026 – Daily game attempts
+
+Next up was the daily game attempt. I already had the burn function from the BAKE contract, so why not just reuse it?
+
+![Issue #3 in progress on the project board](screenshots/issue-03/board-in-progress.png)
+
+The idea is to let people play once a day for 5 BAKE, even if they have more tokens in their wallet.
+
+![Game.sol in VS Code](screenshots/issue-03/game-contract.png)
+
+With the deadline getting closer, I didn't want to spend too much time on this part. I tested it locally with Foundry and Anvil, and everything worked as expected.
+
+![Game tests in Foundry](screenshots/issue-03/foundry-game-tests.png)
+
+![Issue #3 in review](screenshots/issue-03/board-in-review.png)
+
+![Issue #3 done](screenshots/issue-03/board-done.png)
+
+Now comes the fun part, actually building the game.

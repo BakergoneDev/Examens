@@ -27,9 +27,6 @@
 | Responsive layout | Passed |
 | Keyboard navigation | Passed |
 
-Remaining wallet edge cases, including account switching, will be tested in Issue #12.
-
-Mobile testing was done using browser simulation.
 
 ### Foundry
 
@@ -40,9 +37,52 @@ Mobile testing was done using browser simulation.
 | Local Anvil startup | Passed |
 | Local RPC connection | Passed |
 
-No smart contracts have been implemented yet.
 
 ### Screenshots
 
 - [Desktop](screenshots/issue-1/issue-1-home-desktop.jpg)
 - [Mobile](screenshots/issue-1/issue-1-home-mobile.jpg)
+
+## Issue #2 – December 11, 2026
+
+### Automated tests
+
+| Test | Result |
+| --- | --- |
+| Foundry token and faucet tests | 18/18 passed |
+| Frontend unit tests | 10/10 passed |
+| Local Anvil integration (claim and cooldown) | 1/1 passed |
+| Development route tests | 7/7 passed |
+| Production route tests | 7/7 passed |
+| ESLint, TypeScript and production build | Passed |
+
+### Manual tests
+
+| Manual test on local Anvil (Firefox + MetaMask) | Result |
+| --- | --- |
+| Reject a faucet claim and keep the balance at 0 BAKE | Passed |
+| Claim 5 BAKE and show the next claim time | Passed |
+| Reload and keep the balance, next claim time and disabled claim button | Passed |
+
+If the transaction receipt stays unavailable, the claim button stays disabled while the page is open.
+
+### Screenshots
+
+- [Rejected claim](screenshots/issue-02/faucet-rejected.png)
+- [Confirmed claim](screenshots/issue-02/faucet-claimed.png)
+- [After reload](screenshots/issue-02/faucet-after-reload.png)
+- [All Issue #2 screenshots](screenshots/issue-02/)
+
+## Issue #3 – December 12, 2026
+
+### Automated tests
+
+| Test | Result |
+| --- | --- |
+| Foundry game tests | 8/8 passed |
+| Existing token and faucet tests | 18/18 passed |
+| Frontend unit tests | 10/10 passed |
+| Local Anvil integration (faucet and game) | Passed |
+| Development route tests | 7/7 passed |
+| Production route tests | 7/7 passed |
+| ESLint, TypeScript and production build | Passed |

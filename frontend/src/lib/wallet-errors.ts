@@ -1,6 +1,6 @@
 import { BaseError } from "viem";
 
-export function getWalletErrorMessage(error: unknown): string {
+export function getWalletErrorMessage(error: unknown, networkName = "Base Sepolia"): string {
   const cause = error instanceof BaseError ? error.walk() : error;
 
   if (typeof cause === "object" && cause !== null) {
@@ -18,7 +18,7 @@ export function getWalletErrorMessage(error: unknown): string {
         case 4901:
           return "Your wallet is disconnected from the network. Check its connection and try again.";
         case 4902:
-          return "Add Base Sepolia in your wallet, then try switching networks again.";
+          return `Add ${networkName} in your wallet, then try switching networks again.`;
       }
     }
   }

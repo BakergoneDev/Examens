@@ -22,18 +22,18 @@ Open http://127.0.0.1:3000 in your browser.
 
 ## Foundry
 
-If Foundry is not available in Git Bash, run:
+If needed, run this in each new Git Bash terminal:
 
 ```bash
 export PATH="$HOME/.foundry/bin:$PATH"
 ```
 
-Check the installation:
+From the project root:
 
 ```bash
-forge --version
-anvil --version
-cast --version
+cd contracts
+forge install --no-git OpenZeppelin/openzeppelin-contracts@v5.6.1 foundry-rs/forge-std@v1.9.7
+forge test
 ```
 
 ## Network
@@ -48,12 +48,17 @@ cast --version
 
 ## Local blockchain
 
-From the repository root, in a separate Git Bash terminal. Repeat the PATH command above if needed:
+Start Anvil in a separate terminal:
 
 ```bash
-cd contracts
 anvil
 ```
+
+| Setting | Value |
+|---|---|
+| Network | Anvil |
+| Chain ID | 31337 |
+| RPC | http://127.0.0.1:8545 |
 
 ## Tests
 

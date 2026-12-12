@@ -2,7 +2,7 @@
 
 import { useRef } from "react";
 import { useConnect, useConnection, useDisconnect, useSwitchChain } from "wagmi";
-import { baseSepolia } from "wagmi/chains";
+import { network } from "@/lib/network";
 import { getWalletErrorMessage } from "@/lib/wallet-errors";
 
 export default function WalletConnection() {
@@ -12,7 +12,7 @@ export default function WalletConnection() {
   const switchChain = useSwitchChain();
   const requestPending = useRef(false);
   const busy = connect.isPending || disconnect.isPending || switchChain.isPending;
-  const wrongNetwork = connection.isConnected && connection.chainId !== baseSepolia.id;
+  const wrongNetwork = connection.isConnected && connection.chainId !== network.id;
   const error = connection.isConnected
     ? disconnect.error || (wrongNetwork ? switchChain.error : null)
     : connect.error;
@@ -43,7 +43,7 @@ export default function WalletConnection() {
     requestPending.current = true;
     disconnect.reset();
     switchChain.mutate(
-      { chainId: baseSepolia.id },
+      { chainId: network.id },
       { onSettled: () => { requestPending.current = false; } },
     );
   }
@@ -55,7 +55,7 @@ export default function WalletConnection() {
           {connection.isConnected ? (
             <>
               <p aria-label="Connected wallet" className="break-all font-mono text-xs">{connection.address}</p>
-              <p>{wrongNetwork ? "Wrong network." : "Base Sepolia"}</p>
+              <p>{wrongNetwork ? "Wrong network." : network.name}</p>
             </>
           ) : (
             <p>Reconnecting wallet…</p>
@@ -67,7 +67,7 @@ export default function WalletConnection() {
           <>
             {wrongNetwork && (
               <button type="button" className="button" disabled={busy} onClick={switchNetwork}>
-                {switchChain.isPending ? "Check your wallet…" : "Switch to Base Sepolia"}
+                {switchChain.isPending ? "Check your wallet…" : `Switch to ${network.name}`}
               </button>
             )}
             <button type="button" className="button" disabled={busy} onClick={disconnectWallet}>
@@ -80,7 +80,7 @@ export default function WalletConnection() {
           </button>
         )}
       </div>
-      {error && <p role="alert" className="text-sm">{getWalletErrorMessage(error)}</p>}
+      {error && <p role="alert" className="text-sm">{getWalletErrorMessage(error, network.name)}</p>}
     </section>
   );
 }
