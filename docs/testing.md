@@ -86,3 +86,23 @@ If the transaction receipt stays unavailable, the claim button stays disabled wh
 | Development route tests | 7/7 passed |
 | Production route tests | 7/7 passed |
 | ESLint, TypeScript and production build | Passed |
+
+## Issue #4 – December 14, 2026
+
+### Automated tests
+
+| Test | Result |
+| --- | --- |
+| Basket stays within the game area | Passed |
+| Caught bread gives one point | Passed |
+| Missed bread gives no points | Passed |
+
+All existing tests, ESLint, TypeScript and production build passed.
+
+### Manual tests
+
+| Test | Result |
+| --- | --- |
+| Keyboard controls and scoring | Passed |
+| Random bread positions and intervals | Passed |
+| Mobile touch controls (browser simulation only) | Passed |

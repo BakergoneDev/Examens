@@ -22,7 +22,7 @@ Foundry also worked directly in Windows, which was nice since I wanted to avoid 
 
 The basic tests passed, and I tested the wallet connection with MetaMask in Firefox. I still need to check that the displayed address updates correctly when switching accounts.
 
-So far, the project is moving in the right direction. Next up is the BAKE token.
+Next up is the BAKE token.
 
 ![Desktop](screenshots/issue-1/issue-1-home-desktop.jpg)
 
@@ -109,3 +109,23 @@ With the deadline getting closer, I didn't want to spend too much time on this p
 ![Issue #3 done](screenshots/issue-03/board-done.png)
 
 Now comes the fun part, actually building the game.
+
+### December 13-14, 2026 – Bread Catcher
+
+![Coding with a Lucia crown and a saffron bun](screenshots/issue-04/lucia-och-lussebullen.gif)
+
+Started working on the game today. I decided to go with a simple 90s arcade style.
+
+![Issue #4 in progress on the project board](screenshots/issue-04/board-in-progress.png)
+
+The basket can now move left and right, and bread falls at random positions and intervals. You get one point for each loaf you catch.
+
+![Bread Catcher on desktop](screenshots/issue-04/bread-catcher-desktop.png)
+
+![Bread Catcher in a simulated mobile browser](screenshots/issue-04/bread-catcher-mobile.png)
+
+I tested the keyboard controls and scoring. The next step is to add TNT, a timer and increasing difficulty.
+
+![Issue #4 in review](screenshots/issue-04/board-in-review.png)
+
+![Issue #4 done](screenshots/issue-04/board-done.png)

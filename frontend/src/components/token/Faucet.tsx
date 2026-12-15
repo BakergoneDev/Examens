@@ -22,7 +22,7 @@ export default function Faucet() {
       <button type="button" className="button" disabled={!token.canClaim} onClick={token.claim}>
         {token.confirming ? "Confirm in wallet…" : token.busy ? "Claiming…" : "Claim 5 BAKE"}
       </button>
-      <p>5 BAKE every 24 hours. Network fees apply.</p>
+      <p>5 BAKE every 24 hours. Gas is on you.</p>
       {token.readError && <p role="alert">Could not load token data.</p>}
       {token.error && <p role="alert">{token.error}</p>}
     </section>

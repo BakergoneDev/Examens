@@ -17,14 +17,17 @@ Examens/
 │   └── testing.md            # Tests and results
 │
 ├── frontend/                 # Website and game
+│   ├── public/
+│   │   └── game/             # Basket and bread graphics
 │   ├── src/
 │   │   ├── app/              # Pages and shared layout
 │   │   ├── components/
+│   │   │   ├── game/         # Bread Catcher
 │   │   │   ├── layout/       # Header, navigation and footer
 │   │   │   ├── token/        # BAKE balance and faucet
 │   │   │   └── wallet/       # Wallet connection
 │   │   ├── hooks/            # Token reads and faucet transactions
-│   │   └── lib/              # Configuration and shared logic
+│   │   └── lib/              # Configuration, game logic and shared functions
 │   └── tests/                # Frontend tests
 │
 ├── .gitignore                # Excluded files
@@ -33,15 +36,22 @@ Examens/
 
 ## Frontend
 
-The frontend is built with Next.js, React, TypeScript and Tailwind CSS.
+The frontend is built with Next.js, React, TypeScript and Tailwind CSS. Wagmi and Viem handle the wallet connection and contract calls on Base Sepolia or local Anvil.
 
-The pages share the same header, navigation and footer. Components and wallet logic are kept in separate files.
-
-Wagmi and Viem handle the wallet connection and contract calls on Base Sepolia or local Anvil.
+| Component            | Responsibility                                |
+| -------------------- | --------------------------------------------- |
+| Header.tsx           | Home link, navigation and wallet controls.    |
+| Navigation.tsx       | Page links and active page indicator.         |
+| Footer.tsx           | Shared footer.                                |
+| WalletProvider.tsx   | Wagmi and React Query setup.                  |
+| WalletConnection.tsx | Wallet connection and network switching.      |
+| TokenBalance.tsx     | BAKE balance.                                 |
+| Faucet.tsx           | BAKE claims, cooldown and transaction status. |
+| BreadCatcher.tsx     | Game display and controls (development only). |
 
 ## Smart Contracts
 
-Foundry is used for smart contract development and testing. Anvil is used for local blockchain testing.
+Foundry handles contract development and testing. Anvil runs the local blockchain.
 
 | Contract      | Responsibility                           |
 | ------------- | ---------------------------------------- |
