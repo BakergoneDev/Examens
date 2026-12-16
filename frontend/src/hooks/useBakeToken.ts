@@ -1,10 +1,36 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { parseEther, TransactionReceiptNotFoundError } from "viem";
+import { useQueryClient } from "@tanstack/react-query";
+import { type Hash, parseEther, TransactionReceiptNotFoundError } from "viem";
 import { useConnection, useReadContracts, useTransactionReceipt, useWriteContract } from "wagmi";
 import { bakeTokenAbi, getBakeTokenAddress, getFaucetAction, getFaucetErrorMessage } from "../lib/bake-token.ts";
 import { network } from "../lib/network.ts";
+
+export function useBakeReceipt(hash?: Hash) {
+  const client = useQueryClient();
+  const receipt = useTransactionReceipt({
+    hash,
+    chainId: network.id,
+    query: { retry: true, retryDelay: 4000, staleTime: Infinity },
+  });
+
+  useEffect(() => {
+    if (receipt.data) void client.invalidateQueries({ queryKey: ["readContracts"] });
+  }, [client, receipt.data]);
+
+  return receipt;
+}
+
+export function useCooldown(next: bigint, updatedAt: number, refetch: () => void) {
+  const expires = Number(next) * 1000;
+  useEffect(() => {
+    if (expires <= updatedAt) return;
+    const timer = setTimeout(() => refetch(), expires - Date.now());
+    return () => clearTimeout(timer);
+  }, [expires, updatedAt, refetch]);
+  return expires > updatedAt;
+}
 
 export function useBakeToken() {
   const { address: account, chainId, isConnected } = useConnection();
@@ -12,16 +38,10 @@ export function useBakeToken() {
   const enabled = Boolean(isConnected && account && address && chainId === network.id);
   const lock = useRef(false);
   const write = useWriteContract();
-
-  const receipt = useTransactionReceipt({
-    hash: write.data,
-    chainId: network.id,
-    query: { retry: true, retryDelay: 4000, staleTime: Infinity },
-  });
+  const receipt = useBakeReceipt(write.data);
 
   const reads = useReadContracts({
     chainId: network.id,
-    scopeKey: receipt.data?.transactionHash,
     allowFailure: false,
     contracts: address && account ? [
       { address, abi: bakeTokenAbi, functionName: "balanceOf", args: [account] },
@@ -34,20 +54,14 @@ export function useBakeToken() {
   const [balance, reserve, nextClaim = 0n] = reads.data ?? [];
   const { dataUpdatedAt, refetch } = reads;
   const lowReserve = reserve !== undefined && reserve < parseEther("5");
-  const expires = Number(nextClaim) * 1000;
-  const coolingDown = expires > dataUpdatedAt;
-
-  useEffect(() => {
-    if (!enabled || expires <= dataUpdatedAt) return;
-    const timer = setTimeout(() => refetch(), expires - Date.now());
-    return () => clearTimeout(timer);
-  }, [enabled, dataUpdatedAt, expires, refetch]);
+  const coolingDown = useCooldown(enabled ? nextClaim : 0n, dataUpdatedAt, refetch);
 
   const eligible = enabled && reads.isSuccess && !reads.isFetching && !lowReserve && !coolingDown;
   const action = getFaucetAction(eligible, write.status, receipt.data?.status);
   const ownClaim = enabled && write.variables?.account === account;
 
   function claim() {
+    // Skydd mot dubbelklick
     if (!action.canClaim || lock.current || !address || !account) return;
     lock.current = true;
     write.mutate({

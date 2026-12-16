@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { basketWidth, basketY, boardWidth, breadHeight, initialGame, moveBasket, step } from "../src/lib/game.ts";
+import { basketWidth, basketY, boardWidth, breadHeight, fallSpeed, initialGame, moveBasket, step } from "../src/lib/game.ts";
 
 const justAboveBasket = basketY - breadHeight - 1;
 
@@ -20,4 +20,27 @@ test("missed bread gives no points", () => {
   const breads = [{ x: 0, y: justAboveBasket }];
   const game = step({ ...initialGame, breads, nextDrop: 1 }, 0, 0.05);
   assert.equal(game.score, 0);
+});
+
+test("14 points loses after 60 seconds", () => {
+  const game = step({ ...initialGame, score: 14 }, 0, 60);
+  assert.equal(game.result, "lost");
+});
+
+test("15 points wins only after 60 seconds", () => {
+  const game = step({ ...initialGame, score: 15 }, 0, 59);
+  assert.equal(game.result, "");
+  assert.equal(step(game, 0, 1).result, "won");
+});
+
+test("hitting TNT immediately ends the game", () => {
+  const tnt = [{ x: initialGame.basketX, y: justAboveBasket }];
+  const game = step({ ...initialGame, tnt, score: 15 }, 0, 0.05);
+  assert.equal(game.result, "lost");
+});
+
+test("fall speed increases every 15 seconds", () => {
+  for (const time of [15, 30, 45]) {
+    assert.ok(fallSpeed(time) > fallSpeed(time - 1));
+  }
 });

@@ -3,6 +3,8 @@ import type { MutationStatus } from "@tanstack/react-query";
 
 export const bakeTokenAbi = parseAbi([
   "function balanceOf(address) view returns (uint256)",
+  "function allowance(address owner, address spender) view returns (uint256)",
+  "function approve(address spender, uint256 amount) returns (bool)",
   "function nextFaucetClaim(address) view returns (uint256)",
   "function claimFaucet()",
   "error FaucetCooldown(uint256 availableAt)",

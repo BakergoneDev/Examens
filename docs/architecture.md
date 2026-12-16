@@ -18,7 +18,7 @@ Examens/
 │
 ├── frontend/                 # Website and game
 │   ├── public/
-│   │   └── game/             # Basket and bread graphics
+│   │   └── game/             # Basket, bread and TNT graphics
 │   ├── src/
 │   │   ├── app/              # Pages and shared layout
 │   │   ├── components/
@@ -26,7 +26,7 @@ Examens/
 │   │   │   ├── layout/       # Header, navigation and footer
 │   │   │   ├── token/        # BAKE balance and faucet
 │   │   │   └── wallet/       # Wallet connection
-│   │   ├── hooks/            # Token reads and faucet transactions
+│   │   ├── hooks/            # Token and game contract calls
 │   │   └── lib/              # Configuration, game logic and shared functions
 │   └── tests/                # Frontend tests
 │
@@ -47,7 +47,7 @@ The frontend is built with Next.js, React, TypeScript and Tailwind CSS. Wagmi an
 | WalletConnection.tsx | Wallet connection and network switching.      |
 | TokenBalance.tsx     | BAKE balance.                                 |
 | Faucet.tsx           | BAKE claims, cooldown and transaction status. |
-| BreadCatcher.tsx     | Game display and controls (development only). |
+| BreadCatcher.tsx     | Start, controls, timer, score and result.     |
 
 ## Smart Contracts
 
@@ -56,4 +56,4 @@ Foundry handles contract development and testing. Anvil runs the local blockchai
 | Contract      | Responsibility                           |
 | ------------- | ---------------------------------------- |
 | BakeToken.sol | Minting, burning, faucet and supply cap. |
-| Game.sol      | Daily attempts and 24-hour cooldown.     |
+| Game.sol      | 5 BAKE per attempt and 24-hour cooldown. |

@@ -21,6 +21,7 @@ contract BakeToken is ERC20Capped, ERC20Burnable, Ownable {
         ERC20Capped(1_000_000 ether)
         Ownable(initialOwner)
     {
+        // Startreserv
         _mint(address(this), INITIAL_SUPPLY);
     }
 

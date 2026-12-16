@@ -46,6 +46,8 @@ forge test
 | RPC | https://sepolia.base.org |
 | Explorer | https://sepolia.basescan.org |
 
+Copy `frontend/.env.example` to `frontend/.env.local`. Set the chain ID and contract addresses, then restart the frontend.
+
 ## Local blockchain
 
 Start Anvil in a separate terminal:

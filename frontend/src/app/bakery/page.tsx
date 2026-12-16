@@ -13,7 +13,7 @@ export default function BakeryPage() {
           <h2 className="text-xl font-bold">BAKE Faucet</h2>
           <Faucet />
         </div>
-        {process.env.NODE_ENV === "development" && <BreadCatcher />}
+        <BreadCatcher />
       </div>
     </div>
   );

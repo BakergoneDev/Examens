@@ -129,3 +129,47 @@ I tested the keyboard controls and scoring. The next step is to add TNT, a timer
 ![Issue #4 in review](screenshots/issue-04/board-in-review.png)
 
 ![Issue #4 done](screenshots/issue-04/board-done.png)
+
+### December 15-16 2026 – Bread Catcher gets TNT
+
+This is pretty much my life right now. One minute I'm baking bread, the next I'm coding a game about catching it. Between the Christmas rush and my exam project, I don't know which way I'm being pulled. At least the dough gets to rest.
+
+![Baking bread with one hand and coding with the other](screenshots/issue-05/bagare-och-kodare.gif)
+
+![Issue #5 in progress](screenshots/issue-05/board-in-progress.png)
+
+I added a 60-second timer, TNT and a speed increase every 15 seconds. Now I had to catch 15 loaves and survive the whole round.
+
+![Bread Catcher before connecting my wallet](screenshots/issue-05/bread-catcher-start.png)
+
+My test wallet showed 0 ETH, so I needed some local ETH for gas.
+
+![MetaMask showing a fee warning](screenshots/issue-05/faucet-fee-warning.png)
+
+![My test wallet showing 0 ETH on Anvil](screenshots/issue-05/anvil-wallet-balance.png)
+
+Then I ran into a nonce mismatch. MetaMask suggested 3, but the fresh Anvil node expected 0.
+
+![MetaMask suggesting nonce 3](screenshots/issue-05/faucet-nonce.png)
+
+![Failed faucet claim](screenshots/issue-05/faucet-failed.png)
+
+It was a small fix in the end. I checked the next nonce on Anvil and used it in MetaMask. The claim went through and I got my 5 BAKE.
+
+I caught 18 loaves with 27 seconds left and still managed to hit TNT.
+
+![Game over with 18 points and 27 seconds left](screenshots/issue-05/bread-catcher-game-over.png)
+
+Getting to 15 felt too easy, so I made the drops faster and added more TNT. I tried again, got to 15 and hit TNT again. That felt about right.
+
+I checked the second attempt on Anvil. Starting the game burned 5 BAKE and set the next attempt exactly 24 hours later.
+
+![Anvil showing the 5 BAKE burn and 24-hour cooldown](screenshots/issue-05/anvil-start-attempt.png)
+
+![Issue #5 in review](screenshots/issue-05/board-in-review.png)
+
+![Issue #5 done](screenshots/issue-05/board-done.png)
+
+And that's Sprint 1 done. Thank you and goodnight from me and my emotional support baguette.
+
+![Taking a bow with my baguette](screenshots/issue-05/sprint-baguetten.gif)

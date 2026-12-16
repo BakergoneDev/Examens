@@ -106,3 +106,24 @@ All existing tests, ESLint, TypeScript and production build passed.
 | Keyboard controls and scoring | Passed |
 | Random bread positions and intervals | Passed |
 | Mobile touch controls (browser simulation only) | Passed |
+
+## Issue #5 – December 15, 2026
+
+### Automated tests
+
+| Test | Result |
+| --- | --- |
+| Lose with 14 points after 60 seconds | Passed |
+| Win with 15 points only when time runs out | Passed |
+| Hitting TNT ends the game immediately | Passed |
+| Fall speed increases every 15 seconds | Passed |
+
+All existing tests, ESLint, TypeScript and production build passed.
+
+### Manual tests
+
+| Manual test on local Anvil (Firefox + MetaMask) | Result |
+| --- | --- |
+| Approve 5 BAKE and start the game | Passed |
+| Verify the 5 BAKE burn and 24-hour cooldown | Passed |
+| Game over after hitting TNT with 18 points and 27 seconds left | Passed |
