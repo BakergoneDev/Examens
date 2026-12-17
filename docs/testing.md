@@ -127,3 +127,28 @@ All existing tests, ESLint, TypeScript and production build passed.
 | Approve 5 BAKE and start the game | Passed |
 | Verify the 5 BAKE burn and 24-hour cooldown | Passed |
 | Game over after hitting TNT with 18 points and 27 seconds left | Passed |
+
+## Issue #6 – December 16, 2026
+
+### Automated tests
+
+| Test | Result |
+| --- | --- |
+| Individual wins and community counters | Passed |
+| Reject early wins and wins without an attempt | Passed |
+| Reject duplicate wins | Passed |
+| Keep previous wins after a new attempt | Passed |
+
+All existing tests, ESLint, TypeScript and production build passed.
+
+Local Anvil and browser tests confirmed that rejected transactions
+did not register a win and previous wins remained after a loss.
+
+### Manual tests
+
+| Manual test on local Anvil (Firefox + MetaMask) | Result |
+| --- | --- |
+| Record a win with 32 points | Passed |
+| Reload and keep the recorded win | Passed |
+
+TNT was temporarily reduced to 5% for manual testing.

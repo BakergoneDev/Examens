@@ -88,4 +88,58 @@ contract GameTest is Test {
         vm.stopPrank();
         assertEq(game.nextAttempt(other), block.timestamp + 24 hours);
     }
+
+    function testWinCounters() public {
+        approveAndStart();
+        address other = makeAddr("other");
+
+        vm.startPrank(other);
+        token.claimFaucet();
+        approveAndStart();
+        vm.warp(block.timestamp + game.GAME_DURATION());
+        game.recordWin();
+        vm.stopPrank();
+
+        game.recordWin();
+        assertEq(game.wins(player), 1);
+        assertEq(game.wins(other), 1);
+        assertEq(game.totalWins(), 2);
+        assertEq(game.totalAttempts(), 2);
+    }
+
+    function testInvalidWin() public {
+        approveAndStart();
+        uint256 availableAt = block.timestamp + game.GAME_DURATION();
+
+        vm.warp(availableAt - 1);
+        vm.expectRevert(Game.NoEligibleAttempt.selector);
+        game.recordWin();
+
+        vm.warp(availableAt);
+        vm.prank(makeAddr("other"));
+        vm.expectRevert(Game.NoEligibleAttempt.selector);
+        game.recordWin();
+    }
+
+    function testDuplicateWin() public {
+        approveAndStart();
+        vm.warp(block.timestamp + game.GAME_DURATION());
+        game.recordWin();
+
+        vm.expectRevert(Game.NoEligibleAttempt.selector);
+        game.recordWin();
+    }
+
+    function testPreviousWinsRemain() public {
+        approveAndStart();
+        vm.warp(block.timestamp + game.GAME_DURATION());
+        game.recordWin();
+
+        vm.warp(game.nextAttempt(player));
+        approveAndStart();
+
+        assertEq(game.wins(player), 1);
+        assertEq(game.totalWins(), 1);
+        assertEq(game.totalAttempts(), 2);
+    }
 }

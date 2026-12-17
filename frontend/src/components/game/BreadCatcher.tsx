@@ -8,8 +8,8 @@ import {
 } from "@/lib/game";
 
 export default function BreadCatcher() {
-  const attempt = useGame();
   const [round, setRound] = useState(initialGame);
+  const attempt = useGame(round.result === "won");
   const game = attempt.started ? round : initialGame;
   const playing = attempt.started && !game.result;
   const direction = useRef(0);
@@ -94,6 +94,14 @@ export default function BreadCatcher() {
       ) : (
         <div className="space-y-2" aria-live="polite">
           {game.result && <p className="font-bold">{game.result === "won" ? "You won!" : "Game over."}</p>}
+          {attempt.wins !== undefined && <p>Wins: {attempt.wins.toString()}</p>}
+          {game.result === "won" && !attempt.recorded && (
+            <button type="button" className="button" disabled={!attempt.canRecord}
+              onClick={() => attempt.submit("win")}>
+              {attempt.winLabel}
+            </button>
+          )}
+          {attempt.recorded && <p>Win recorded.</p>}
           <p>Survive {duration} seconds. Catch at least {targetScore} loaves. Avoid TNT.</p>
           <p>One attempt every 24 hours. Starting burns 5 BAKE.</p>
           {attempt.message && <p>{attempt.message}</p>}
@@ -101,7 +109,7 @@ export default function BreadCatcher() {
           <button type="button" className="button" disabled={!attempt.canSubmit}
             onClick={() => {
               setRound(initialGame);
-              attempt.submit();
+              attempt.submit("start");
             }}>
             {attempt.label}
           </button>

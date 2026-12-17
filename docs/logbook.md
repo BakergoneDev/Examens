@@ -12,11 +12,9 @@ Since the deadline is December 30, I don't have a lot of time. My plan is to kee
 
 ### December 9-10, 2026 – Setting up the project
 
-Today the focus was on getting the project started.
-
 The project was set up with Next.js, TypeScript, Tailwind and Foundry. The frontend and smart contracts are kept separate to make the project easier to work with.
 
-For now, the website only has a simple navigation, six pages and a wallet connection. I want to build the design and functionality step by step rather than trying to do everything at once.
+For now, the website only has a simple navigation, six pages and a wallet connection.
 
 Foundry also worked directly in Windows, which was nice since I wanted to avoid using WSL.
 
@@ -173,3 +171,37 @@ I checked the second attempt on Anvil. Starting the game burned 5 BAKE and set t
 And that's Sprint 1 done. Thank you and goodnight from me and my emotional support baguette.
 
 ![Taking a bow with my baguette](screenshots/issue-05/sprint-baguetten.gif)
+
+### December 16, 2026 – Wins and community counters
+
+Sprint 2 has officially started. A moment of silence for my free time.
+
+![RIP my free time](screenshots/issue-06/rip-free-time.gif)
+
+![Issue #6 in progress](screenshots/issue-06/board-in-progress.png)
+
+Remember when I said the game was too easy? Yeah, about that.
+
+After getting blown up a couple of times, I lowered the TNT chance to 5% for testing. I actually wanted to test the win counter at some point.
+
+![Game over after hitting TNT](screenshots/issue-06/game-over-tnt-1.png)
+
+![Another TNT hit with 49 seconds left](screenshots/issue-06/game-over-tnt-2.png)
+
+I finished with 32 points and finally got to click Record win.
+
+![Bread Catcher with 32 points](screenshots/issue-06/game-won.png)
+
+![Recording the win in MetaMask](screenshots/issue-06/record-win-request.png)
+
+The transaction went through, and my win counter went from 0 to 1. I refreshed the page just to make sure it was still there.
+
+![First recorded win](screenshots/issue-06/win-recorded.png)
+
+![Issue #6 in review](screenshots/issue-06/board-in-review.png)
+
+![Issue #6 done](screenshots/issue-06/board-done.png)
+
+Next time I say the game is too easy, somebody please take my keyboard away.
+
+![My reaction to 5% TNT](screenshots/issue-06/tnt-five-percent.gif)
