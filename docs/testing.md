@@ -152,3 +152,18 @@ did not register a win and previous wins remained after a loss.
 | Reload and keep the recorded win | Passed |
 
 TNT was temporarily reduced to 5% for manual testing.
+
+## Issue #7 – December 17, 2026
+
+### Automated tests
+
+| Test | Result |
+| --- | --- |
+| Reject claims at 9 wins and allow claims at 10 | Passed |
+| Allow one pass per wallet | Passed |
+| Allow 50 passes and reject the 51st | Passed |
+| Block NFT transfers | Passed |
+
+All existing tests, ESLint, TypeScript and production build passed.
+
+Local Anvil testing confirmed that the correct wallet received the pass after 10 wins. Duplicate claims and transfers were rejected, and `totalClaimed` remained at 1.

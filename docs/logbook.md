@@ -1,5 +1,12 @@
 # Project Logbook – BakePass
 
+*Click on an issue to expand it.*
+
+## Sprint 1
+
+<details>
+<summary><strong>Issue #1 – Project setup</strong></summary>
+
 ### November 2026 – The beginning
 
 I started planning BakePass back in November and submitted my project idea to Sara. Unfortunately, there was some miscommunication, and I ended up waiting much longer than expected for feedback.
@@ -35,6 +42,11 @@ I moved Issue #1 from In progress to In review and then to Done on my GitHub pro
 ![Issue #1 in review](screenshots/issue-1/issue-1-board-in-review.png)
 
 ![Issue #1 done](screenshots/issue-1/issue-1-board-done.png)
+
+</details>
+
+<details>
+<summary><strong>Issue #2 – BAKE token and faucet</strong></summary>
 
 ### December 11, 2026 – The BAKE faucet
 
@@ -88,6 +100,11 @@ I moved Issue #2 to In review and then to Done.
 
 ![Issue #2 done](screenshots/issue-02/board-done.png)
 
+</details>
+
+<details>
+<summary><strong>Issue #3 – Daily game attempts</strong></summary>
+
 ### December 12, 2026 – Daily game attempts
 
 Next up was the daily game attempt. I already had the burn function from the BAKE contract, so why not just reuse it?
@@ -108,6 +125,11 @@ With the deadline getting closer, I didn't want to spend too much time on this p
 
 Now comes the fun part, actually building the game.
 
+</details>
+
+<details>
+<summary><strong>Issue #4 – Bread Catcher</strong></summary>
+
 ### December 13-14, 2026 – Bread Catcher
 
 ![Coding with a Lucia crown and a saffron bun](screenshots/issue-04/lucia-och-lussebullen.gif)
@@ -127,6 +149,11 @@ I tested the keyboard controls and scoring. The next step is to add TNT, a timer
 ![Issue #4 in review](screenshots/issue-04/board-in-review.png)
 
 ![Issue #4 done](screenshots/issue-04/board-done.png)
+
+</details>
+
+<details>
+<summary><strong>Issue #5 – TNT, difficulty and game results</strong></summary>
 
 ### December 15-16 2026 – Bread Catcher gets TNT
 
@@ -172,6 +199,13 @@ And that's Sprint 1 done. Thank you and goodnight from me and my emotional suppo
 
 ![Taking a bow with my baguette](screenshots/issue-05/sprint-baguetten.gif)
 
+</details>
+
+## Sprint 2
+
+<details>
+<summary><strong>Issue #6 – Wins and community counters</strong></summary>
+
 ### December 16, 2026 – Wins and community counters
 
 Sprint 2 has officially started. A moment of silence for my free time.
@@ -205,3 +239,36 @@ The transaction went through, and my win counter went from 0 to 1. I refreshed t
 Next time I say the game is too easy, somebody please take my keyboard away.
 
 ![My reaction to 5% TNT](screenshots/issue-06/tnt-five-percent.gif)
+
+</details>
+
+<details>
+<summary><strong>Issue #7 – Golden Bread Pass</strong></summary>
+
+### December 17, 2026 – Golden Bread Pass
+
+![Five percent chance of rain](screenshots/issue-07/five-percent-chance-of-rain.gif)
+
+![Issue #7 in progress](screenshots/issue-07/board-in-progress.png)
+
+After all that trouble with TNT, I finally have something to show for those wins.
+
+I added the Golden Bread Pass contract. The `claimPass()` function checks if I have at least 10 wins, if I already own a pass and if there are any left.
+
+![Highlighted claimPass() function](screenshots/issue-07/claim-pass.png)
+
+I tested what happens at 9 and 10 wins, tried claiming twice, transferring the pass and getting hold of pass number 51. All four tests passed.
+
+![Four passing Golden Bread Pass tests in Foundry](screenshots/issue-07/foundry-pass-tests.png)
+
+Luckily, I didn't have to win 510 rounds of Bread Catcher to check that last one.
+
+Unfortunately, I forgot to include my dog in the threat model.
+
+![Smart contract, smarter dog](screenshots/issue-07/smart-contract-smarter-dog.gif)
+
+![Issue #7 in review](screenshots/issue-07/board-in-review.png)
+
+![Issue #7 done](screenshots/issue-07/board-done.png)
+
+</details>

@@ -5,8 +5,8 @@
 ```text
 Examens/
 ├── contracts/                # Smart contract development
-│   ├── src/                  # BakeToken and Game contracts
-│   ├── test/                 # Token, faucet and game tests
+│   ├── src/                  # BakeToken, Game and GoldenBreadPass contracts
+│   ├── test/                 # Token, faucet, game and NFT tests
 │   └── foundry.toml          # Foundry configuration
 │
 ├── docs/                     # Project documentation
@@ -57,3 +57,4 @@ Foundry handles contract development and testing. Anvil runs the local blockchai
 | ------------- | ---------------------------------------- |
 | BakeToken.sol | Minting, burning, faucet and supply cap. |
 | Game.sol      | 5 BAKE per attempt, 24-hour cooldown, wins and community counters. |
+| GoldenBreadPass.sol | NFT claims, eligibility, supply limit and blocked transfers. |
