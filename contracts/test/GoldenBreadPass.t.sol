@@ -2,6 +2,7 @@
 pragma solidity 0.8.30;
 
 import {Test} from "forge-std/Test.sol";
+import {IERC721Errors} from "@openzeppelin/contracts/interfaces/draft-IERC6093.sol";
 import {BakeToken} from "../src/BakeToken.sol";
 import {Game} from "../src/Game.sol";
 import {GoldenBreadPass} from "../src/GoldenBreadPass.sol";
@@ -11,11 +12,12 @@ contract GoldenBreadPassTest is Test {
     Game game;
     GoldenBreadPass pass;
     address player = makeAddr("player");
+    address bakery = makeAddr("bakery");
 
     function setUp() public {
         token = new BakeToken(address(this));
         game = new Game(token);
-        pass = new GoldenBreadPass(game);
+        pass = new GoldenBreadPass(game, bakery);
     }
 
     function earnWins(address wallet, uint256 count) internal {
@@ -31,6 +33,12 @@ contract GoldenBreadPassTest is Test {
         }
 
         vm.stopPrank();
+    }
+
+    function claimPlayerPass() internal {
+        earnWins(player, 10);
+        vm.prank(player);
+        pass.claimPass();
     }
 
     function testClaimEligibility() public {
@@ -87,6 +95,42 @@ contract GoldenBreadPassTest is Test {
 
         vm.expectRevert(GoldenBreadPass.NonTransferable.selector);
         pass.safeTransferFrom(player, other, 1);
+        vm.stopPrank();
+    }
+
+    function testRedeem() public {
+        claimPlayerPass();
+
+        vm.prank(bakery);
+        pass.redeem(1);
+
+        assertTrue(pass.redeemed(1));
+        assertEq(pass.ownerOf(1), player);
+        assertEq(pass.totalClaimed(), 1);
+    }
+
+    function testUnauthorizedRedemption() public {
+        claimPlayerPass();
+
+        vm.prank(player);
+        vm.expectRevert(GoldenBreadPass.UnauthorizedBakery.selector);
+        pass.redeem(1);
+    }
+
+    function testInvalidPass() public {
+        vm.prank(bakery);
+        vm.expectPartialRevert(IERC721Errors.ERC721NonexistentToken.selector);
+        pass.redeem(1);
+    }
+
+    function testDuplicateRedemption() public {
+        claimPlayerPass();
+
+        vm.startPrank(bakery);
+        pass.redeem(1);
+
+        vm.expectRevert(GoldenBreadPass.AlreadyRedeemed.selector);
+        pass.redeem(1);
         vm.stopPrank();
     }
 }

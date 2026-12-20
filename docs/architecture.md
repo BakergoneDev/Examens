@@ -57,4 +57,4 @@ Foundry handles contract development and testing. Anvil runs the local blockchai
 | ------------- | ---------------------------------------- |
 | BakeToken.sol | Minting, burning, faucet and supply cap. |
 | Game.sol      | 5 BAKE per attempt, 24-hour cooldown, wins and community counters. |
-| GoldenBreadPass.sol | NFT claims, eligibility, supply limit and blocked transfers. |
+| GoldenBreadPass.sol | NFT claims, eligibility, supply limit, blocked transfers and one-time bakery redemption. |

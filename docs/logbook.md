@@ -272,3 +272,30 @@ Unfortunately, I forgot to include my dog in the threat model.
 ![Issue #7 done](screenshots/issue-07/board-done.png)
 
 </details>
+
+<details>
+<summary><strong>Issue #8 – Bakery redemption</strong></summary>
+
+### December 18, 2026 – Bakery redemption
+
+![Issue #8 in progress](screenshots/issue-08/board-in-progress.png)
+
+Now that players can claim their Golden Bread Pass, the bakery needs a way to redeem it.
+
+I added `redeem()` to the existing NFT contract. Only the bakery wallet can use it, and each pass can only be redeemed once.
+
+![Bakery address, redemption status and errors](screenshots/issue-08/redemption-state.png)
+
+![Bakery wallet and redeem() in GoldenBreadPass.sol](screenshots/issue-08/redeem.png)
+
+I also tested what happens if someone else tries to redeem it or if the same pass is used twice. The NFT stays in the player's wallet even after redemption.
+
+![Four passing redemption tests in Foundry](screenshots/issue-08/foundry-redemption-tests.png)
+
+![Different dog, same pass](screenshots/issue-08/different-dog-same-pass.gif)
+
+![Issue #8 in review](screenshots/issue-08/board-in-review.png)
+
+![Issue #8 done](screenshots/issue-08/board-done.png)
+
+</details>

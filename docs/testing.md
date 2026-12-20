@@ -167,3 +167,18 @@ TNT was temporarily reduced to 5% for manual testing.
 All existing tests, ESLint, TypeScript and production build passed.
 
 Local Anvil testing confirmed that the correct wallet received the pass after 10 wins. Duplicate claims and transfers were rejected, and `totalClaimed` remained at 1.
+
+## Issue #8 – December 18, 2026
+
+### Automated tests
+
+| Test | Result |
+| --- | --- |
+| Redeem a pass and retain ownership | Passed |
+| Reject unauthorized redemption | Passed |
+| Reject invalid token IDs | Passed |
+| Reject duplicate redemption | Passed |
+
+All existing tests, ESLint, TypeScript and production build passed.
+
+Local Anvil testing confirmed that only the bakery wallet could redeem a valid pass once. The player kept the NFT and could not claim another one. `totalClaimed` remained at 1.
