@@ -182,3 +182,28 @@ Local Anvil testing confirmed that the correct wallet received the pass after 10
 All existing tests, ESLint, TypeScript and production build passed.
 
 Local Anvil testing confirmed that only the bakery wallet could redeem a valid pass once. The player kept the NFT and could not claim another one. `totalClaimed` remained at 1.
+
+## Issue #9 – December 20, 2026
+
+### Automated tests
+
+The new `passOf` assertions extend the existing Foundry tests.
+
+| Test | Result |
+| --- | --- |
+| Return zero before claiming a pass | Passed |
+| Assign the correct pass ID to each wallet | Passed |
+| Keep the pass ID after redemption | Passed |
+
+All 63 existing tests, ESLint, TypeScript and production build passed.
+
+Local Anvil and browser tests confirmed claim eligibility, sold-out handling, wallet switching, rejected transactions and network errors. The bakery could verify newly claimed passes without reloading the page.
+
+### Manual tests
+
+| Manual test on local Anvil (Firefox + MetaMask) | Result |
+| --- | --- |
+| Claim a pass with 10 registered wins | Passed |
+| Verify ownership and remaining supply | Passed |
+| Switch accounts and redeem the pass | Passed |
+| Confirm redemption and retained ownership | Passed |

@@ -24,9 +24,10 @@ Examens/
 │   │   ├── components/
 │   │   │   ├── game/         # Bread Catcher
 │   │   │   ├── layout/       # Header, navigation and footer
+│   │   │   ├── rewards/      # Golden Bread Pass and bakery redemption
 │   │   │   ├── token/        # BAKE balance and faucet
 │   │   │   └── wallet/       # Wallet connection
-│   │   ├── hooks/            # Token and game contract calls
+│   │   ├── hooks/            # Token, game and NFT contract calls
 │   │   └── lib/              # Configuration, game logic and shared functions
 │   └── tests/                # Frontend tests
 │
@@ -47,7 +48,9 @@ The frontend is built with Next.js, React, TypeScript and Tailwind CSS. Wagmi an
 | WalletConnection.tsx | Wallet connection and network switching.      |
 | TokenBalance.tsx     | BAKE balance.                                 |
 | Faucet.tsx           | BAKE claims, cooldown and transaction status. |
-| BreadCatcher.tsx     | Gameplay, results and win registration.      |
+| BreadCatcher.tsx     | Gameplay, results, win registration and progress. |
+| GoldenBreadPass.tsx  | Progress, NFT claims, ownership and redemption status. |
+| BakeryRedemption.tsx | Pass verification and bakery redemption.     |
 
 ## Smart Contracts
 
@@ -57,4 +60,4 @@ Foundry handles contract development and testing. Anvil runs the local blockchai
 | ------------- | ---------------------------------------- |
 | BakeToken.sol | Minting, burning, faucet and supply cap. |
 | Game.sol      | 5 BAKE per attempt, 24-hour cooldown, wins and community counters. |
-| GoldenBreadPass.sol | NFT claims, eligibility, supply limit, blocked transfers and one-time bakery redemption. |
+| GoldenBreadPass.sol | NFT claims, eligibility, supply limit, pass lookup, blocked transfers and one-time bakery redemption. |

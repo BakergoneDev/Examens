@@ -47,12 +47,14 @@ contract GoldenBreadPassTest is Test {
         vm.prank(player);
         vm.expectRevert(GoldenBreadPass.NotEnoughWins.selector);
         pass.claimPass();
+        assertEq(pass.passOf(player), 0);
 
         earnWins(player, 1);
 
         vm.prank(player);
         pass.claimPass();
         assertEq(pass.ownerOf(1), player);
+        assertEq(pass.passOf(player), 1);
     }
 
     function testOnePassPerWallet() public {
@@ -73,6 +75,7 @@ contract GoldenBreadPassTest is Test {
 
             vm.prank(wallet);
             pass.claimPass();
+            assertEq(pass.passOf(wallet), i);
         }
 
         assertEq(pass.totalClaimed(), 50);
@@ -106,6 +109,7 @@ contract GoldenBreadPassTest is Test {
 
         assertTrue(pass.redeemed(1));
         assertEq(pass.ownerOf(1), player);
+        assertEq(pass.passOf(player), 1);
         assertEq(pass.totalClaimed(), 1);
     }
 

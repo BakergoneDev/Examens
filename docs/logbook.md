@@ -299,3 +299,46 @@ I also tested what happens if someone else tries to redeem it or if the same pas
 ![Issue #8 done](screenshots/issue-08/board-done.png)
 
 </details>
+
+<details>
+<summary><strong>Issue #9 – Connecting token and reward functionality</strong></summary>
+
+### December 20, 2026 – Connecting token and reward functionality
+
+![Issue #9 in progress](screenshots/issue-09/board-in-progress.png)
+
+I connected the Golden Bread Pass to the Rewards page. Players can now see their progress, claim their pass and check if it has been redeemed.
+
+![Rewards without a connected wallet](screenshots/issue-09/rewards-disconnected.png)
+
+![10/10 wins](screenshots/issue-09/rewards-eligible.png)
+
+I tested everything with two MetaMask accounts. Test 3 was the player and Test 4 was the bakery.
+
+![Testing the Rewards flow with two wallets](screenshots/issue-09/end-to-end-testing.gif)
+
+I claimed pass #1 with the player account, leaving 49 passes available.
+
+![Claimed pass](screenshots/issue-09/pass-claimed.png)
+
+One problem I ran into was that the bakery couldn't verify a newly claimed pass if the page was already open. It was still using the old pass count. I fixed it by checking the pass ID directly against the contract.
+
+![Bakery redemption](screenshots/issue-09/bakery-redemption.png)
+
+![Pass verified before redemption](screenshots/issue-09/bakery-pass-unused.png)
+
+I switched to Test 4, entered the pass ID and redeemed it.
+
+![Redeemed pass](screenshots/issue-09/bakery-pass-redeemed.png)
+
+Back on Test 3, the pass was still in my wallet, now marked as redeemed.
+
+![Player's redeemed pass](screenshots/issue-09/player-pass-redeemed.png)
+
+All that for a loaf of bread that doesn't even exist.
+
+That’s a wrap on Sprint 2. My dog gets a spot in the credits and stays in the threat model. Good boy.
+
+![Sprint 2 complete – Good boy](screenshots/issue-09/sprint-2-final-good-boy.gif)
+
+</details>

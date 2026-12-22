@@ -12,6 +12,7 @@ contract GoldenBreadPass is ERC721 {
     address public immutable bakery;
     uint256 public totalClaimed;
 
+    mapping(address => uint256) public passOf;
     mapping(uint256 => bool) public redeemed;
 
     error NotEnoughWins();
@@ -35,6 +36,7 @@ contract GoldenBreadPass is ERC721 {
         if (totalClaimed >= MAX_SUPPLY) revert SoldOut();
 
         totalClaimed++;
+        passOf[msg.sender] = totalClaimed;
         _safeMint(msg.sender, totalClaimed);
     }
 

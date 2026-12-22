@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { isAddressEqual } from "viem";
+import { isAddressEqual, TransactionReceiptNotFoundError } from "viem";
 import { useConnection, useReadContracts, useWriteContract } from "wagmi";
 import { bakeTokenAbi, getBakeTokenAddress, getFaucetErrorMessage } from "@/lib/bake-token";
 import { attemptCost, gameAbi, gameAddress } from "@/lib/game-contract";
@@ -94,7 +94,13 @@ export function useGame(won: boolean) {
 
   let pendingLabel = "";
   if (transaction.isPending) pendingLabel = "Confirm in wallet…";
-  else if (busy) pendingLabel = "Waiting for confirmation…";
+  else if (busy) {
+    pendingLabel = "Waiting for confirmation…";
+    if (confirmation.fetchStatus === "paused" ||
+        (confirmation.failureReason && !(confirmation.failureReason instanceof TransactionReceiptNotFoundError))) {
+      pendingLabel = "Network error. Waiting for confirmation.";
+    }
+  }
 
   const startLabel = needsApproval && !message ? "Approve 5 BAKE" : "Start game (5 BAKE)";
   const label = win.isIdle && pendingLabel ? pendingLabel : startLabel;

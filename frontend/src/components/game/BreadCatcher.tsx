@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { useGame } from "@/hooks/useGame";
+import { useRequiredWins } from "@/hooks/useGoldenBreadPass";
 import {
   basketHeight, basketWidth, basketY, boardHeight, boardWidth,
   breadHeight, breadWidth, duration, initialGame, step, targetScore,
@@ -10,6 +11,7 @@ import {
 export default function BreadCatcher() {
   const [round, setRound] = useState(initialGame);
   const attempt = useGame(round.result === "won");
+  const { data: requiredWins } = useRequiredWins();
   const game = attempt.started ? round : initialGame;
   const playing = attempt.started && !game.result;
   const direction = useRef(0);
@@ -94,7 +96,9 @@ export default function BreadCatcher() {
       ) : (
         <div className="space-y-2" aria-live="polite">
           {game.result && <p className="font-bold">{game.result === "won" ? "You won!" : "Game over."}</p>}
-          {attempt.wins !== undefined && <p>Wins: {attempt.wins.toString()}</p>}
+          {attempt.wins !== undefined && (
+            <p>Wins: {attempt.wins.toString()}{requiredWins !== undefined && ` / ${requiredWins}`}</p>
+          )}
           {game.result === "won" && !attempt.recorded && (
             <button type="button" className="button" disabled={!attempt.canRecord}
               onClick={() => attempt.submit("win")}>
