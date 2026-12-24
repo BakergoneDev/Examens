@@ -342,3 +342,44 @@ That’s a wrap on Sprint 2. My dog gets a spot in the credits and stays in the 
 ![Sprint 2 complete – Good boy](screenshots/issue-09/sprint-2-final-good-boy.gif)
 
 </details>
+
+## Sprint 3
+
+<details>
+<summary><strong>Issue #10 – Website pages and content</strong></summary>
+
+### December 22, 2026 – Website pages and content
+
+![Issue #10 in progress](screenshots/issue-10/board-in-progress.png)
+
+I finally got around to filling in the empty pages. Home, Token, Community and Roadmap are now done.
+
+Writing the story for the Home page made me realise that after 13 years as a baker, I'm still working with bread.
+
+![Home](screenshots/issue-10/home.png)
+
+I added the token information, contract addresses and a few common questions.
+
+![Token](screenshots/issue-10/token.png)
+
+![FAQ](screenshots/issue-10/faq.png)
+
+I connected the Community page to the Game and Golden Bread Pass contracts. The numbers matched what I had on Anvil, even without connecting a wallet.
+
+![Community](screenshots/issue-10/community.png)
+
+I also added a roadmap with what I've finished so far and a few ideas for the future.
+
+![Roadmap](screenshots/issue-10/roadmap.png)
+
+![Issue #10 in review](screenshots/issue-10/board-in-review.png)
+
+![Issue #10 done](screenshots/issue-10/board-done.png)
+---
+
+## My dog has spoken 
+![Frequently asked questions](screenshots/issue-10/frequently-asked-questions.gif)
+
+357 requests from the same user. I knew I’d forgotten a cooldown somewhere.
+
+</details>

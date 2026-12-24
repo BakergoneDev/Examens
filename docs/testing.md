@@ -207,3 +207,26 @@ Local Anvil and browser tests confirmed claim eligibility, sold-out handling, wa
 | Verify ownership and remaining supply | Passed |
 | Switch accounts and redeem the pass | Passed |
 | Confirm redemption and retained ownership | Passed |
+
+## Issue #10 – December 22, 2026
+
+### Automated tests
+
+All 63 existing tests, ESLint, TypeScript and production build passed.
+
+### Browser tests
+
+| Test on local Anvil | Result |
+| --- | --- |
+| All six pages and navigation links | Passed |
+| Home buttons and page content | Passed |
+| Token information and contract addresses | Passed |
+| Expand and collapse all five FAQ questions | Passed |
+| Community statistics without a connected wallet | Passed |
+| Unavailable blockchain data and recovery | Passed |
+| Roadmap content and future ideas | Passed |
+| Bakery and Rewards functionality | Passed |
+
+Community matched the contract values on Anvil. The test accounts recorded 11 attempts, 10 wins, 1 claimed pass and 49 remaining passes.
+
+Desktop and mobile layouts were checked using browser simulation. BaseScan link generation was verified separately.

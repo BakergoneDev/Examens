@@ -22,10 +22,11 @@ Examens/
 │   ├── src/
 │   │   ├── app/              # Pages and shared layout
 │   │   ├── components/
+│   │   │   ├── community/    # Community statistics
 │   │   │   ├── game/         # Bread Catcher
 │   │   │   ├── layout/       # Header, navigation and footer
 │   │   │   ├── rewards/      # Golden Bread Pass and bakery redemption
-│   │   │   ├── token/        # BAKE balance and faucet
+│   │   │   ├── token/        # BAKE balance, faucet and FAQ
 │   │   │   └── wallet/       # Wallet connection
 │   │   ├── hooks/            # Token, game and NFT contract calls
 │   │   └── lib/              # Configuration, game logic and shared functions
@@ -51,6 +52,8 @@ The frontend is built with Next.js, React, TypeScript and Tailwind CSS. Wagmi an
 | BreadCatcher.tsx     | Gameplay, results, win registration and progress. |
 | GoldenBreadPass.tsx  | Progress, NFT claims, ownership and redemption status. |
 | BakeryRedemption.tsx | Pass verification and bakery redemption.     |
+| CommunityStats.tsx   | Official attempts, recorded wins and pass statistics. |
+| FAQ.tsx              | Collapsible questions on the Token page.     |
 
 ## Smart Contracts
 
