@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 12 12" shape-rendering="crispEdges">
+  <path fill="#6a3220" d="M4 1h4v1h2v2h1v4h-1v2H8v1H4v-1H2V8H1V4h1V2h2z"/>
+  <path fill="#af3021" d="M4 2h4v1h1v1h1v4H8v1H4V8H2V4h1V3h1z"/>
+  <path fill="#f04c26" d="M4 2h4v1h1v3H7v2H3V7H2V4h1V3h1z"/>
+  <path fill="#ffdd8f" d="M4 3h2v2H4z"/>
+</svg>

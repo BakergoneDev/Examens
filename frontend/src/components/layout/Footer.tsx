@@ -1,9 +1,10 @@
+import Icon from "./Icon";
+
 export default function Footer() {
   return (
-    <footer className="border-t border-neutral-200">
-      <p className="mx-auto max-w-6xl px-4 py-4 text-sm text-neutral-700 sm:px-6">
-        BakePass
-      </p>
+    <footer>
+      <Icon name="loaf" />
+      <span>BakePass © 2026 · Testnet only. No actual bread.</span>
     </footer>
   );
 }

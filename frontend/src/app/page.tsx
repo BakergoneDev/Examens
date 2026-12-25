@@ -1,46 +1,41 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
-import { duration, targetScore } from "@/lib/game";
+import { attemptPrice } from "@/lib/game-contract";
+import Icon from "@/components/layout/Icon";
 
 export const metadata: Metadata = { title: "Home | BakePass" };
 
 export default function HomePage() {
   return (
-    <div className="space-y-6 py-6">
-      <section className="space-y-3">
-        <h1 className="text-2xl font-bold">BakePass</h1>
-        <p>Bread, BAKE, and Play.</p>
-        <div className="flex flex-wrap gap-3">
-          <Link className="button" href="/bakery">Enter Bakery</Link>
-          <Link className="button" href="/roadmap">Read Roadmap</Link>
+    <>
+      <section className="hero scene">
+        <div className="intro">
+          <h1><Image src="/art/bakepass.svg" width={636} height={132} alt="BakePass" /></h1>
+          <p className="tagline">Bread, BAKE and Play.</p>
         </div>
-        <p>Play Bread Catcher once every 24 hours for 5 BAKE.</p>
+        <div className="actions">
+          <Link className="button" href="/bakery">
+            <Icon name="loaf" className="loaf" />Enter Bakery
+          </Link>
+          <Link className="button secondary" href="/roadmap"><Icon name="map" />Read Roadmap</Link>
+        </div>
+        <p className="note">Play Bread Catcher once every 24 hours for {attemptPrice}.</p>
       </section>
 
-      <section className="space-y-3">
-        <h2 className="text-xl font-bold">The story</h2>
-        <p>After 13 years of working as a baker, I somehow ended up writing code about bread.</p>
-        <p>
-          BakePass started with a simple question. What if you could play a game
-          instead of collecting stamps on a loyalty card?
-        </p>
-        <p>Catch bread, dodge TNT and earn your Golden Bread Pass.</p>
-      </section>
-
-      <div className="grid gap-6 md:grid-cols-3">
-        <div>
-          <Link className="font-bold underline" href="/bakery">Claim BAKE</Link>
-          <p>Get your daily BAKE from the faucet.</p>
-        </div>
-        <div>
-          <Link className="font-bold underline" href="/bakery">Play once a day</Link>
-          <p>Catch at least {targetScore} loaves and survive {duration} seconds.</p>
-        </div>
-        <div>
-          <Link className="font-bold underline" href="/rewards">Earn rewards</Link>
-          <p>Record 10 wins to claim your Golden Bread Pass while supplies last.</p>
-        </div>
+      <div className="steps">
+        <Link href="/bakery"><Icon name="coins" />Claim BAKE</Link>
+        <Link href="/bakery"><Icon name="gamepad" />Play once a day</Link>
+        <Link href="/rewards"><Icon name="gift" />Earn rewards</Link>
       </div>
-    </div>
+
+      <section className="story">
+        <h2>The story</h2>
+        <p>For 13 years, baking was my everyday life. Then I decided to learn how to code.</p>
+        <p>When it was time to build something of my own, I ended up back in the bakery.</p>
+        <p>A traditional bakery gives you a stamp card. Mine makes you dodge explosives for 60 seconds.</p>
+        <p>Seemed like a good idea at the time.</p>
+      </section>
+    </>
   );
 }

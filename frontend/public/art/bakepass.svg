@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 106 22" shape-rendering="crispEdges">
+  <defs>
+    <linearGradient id="crust" x2="0" y2="1">
+      <stop stop-color="#fff5c3"/><stop offset=".5" stop-color="#ffdf88"/>
+      <stop offset=".5" stop-color="#ffbf48"/><stop offset="1" stop-color="#ff9e31"/>
+    </linearGradient>
+    <g id="title" fill-rule="evenodd">
+      <path transform="translate(2 2)" d="M0 0h9v1h1v1h1v4h-1v1H9v1h1v1h1v5h-1v1H9v1H0ZM4 3v3h3V3ZM4 9v4h3V9Z"/>
+      <path transform="translate(15 2)" d="M1 4h8v1h1v1h1v10H2v-1H1v-1H0V10h1V9h1V8h5V7H1Zm3 7v2h3v-2Z"/>
+      <path transform="translate(28 2)" d="M0 0h4v8h1V7h1V6h1V4h4v3h-1v1H9v1H8v2h1v1h1v1h1v3H7v-2H6v-1H5v-1H4v4H0Z"/>
+      <path transform="translate(41 2)" d="M2 4h7v1h1v1h1v6H4v1h6v3H2v-1H1v-1H0V6h1V5h1Zm2 3v2h3V7Z"/>
+      <path transform="translate(54 2)" d="M0 0h9v1h1v1h1v7h-1v1H9v1H4v5H0Zm4 3v5h3V3Z"/>
+      <path transform="translate(67 2)" d="M1 4h8v1h1v1h1v10H2v-1H1v-1H0V10h1V9h1V8h5V7H1Zm3 7v2h3v-2Z"/>
+      <path transform="translate(80 2)" d="M2 4h8v3H4v1h4v1h2v1h1v4h-1v1H9v1H0v-3h7v-1H3v-1H1v-1H0V6h1V5h1Z"/>
+      <path transform="translate(93 2)" d="M2 4h8v3H4v1h4v1h2v1h1v4h-1v1H9v1H0v-3h7v-1H3v-1H1v-1H0V6h1V5h1Z"/>
+    </g>
+  </defs>
+  <use href="#title" y="2" stroke="#35130e" stroke-width="4"/>
+  <use href="#title" stroke="#35130e" stroke-width="4"/>
+  <use href="#title" y="2" fill="#752715"/>
+  <use href="#title" y="1" fill="#c45314"/>
+  <use href="#title" fill="url(#crust)"/>
+</svg>

@@ -17,13 +17,13 @@ export default function Navigation() {
 
   return (
     <nav aria-label="Main navigation">
-      <ul className="flex flex-wrap gap-x-4 text-sm">
+      <ul>
         {links.map(({ href, label }) => (
           <li key={href}>
             <Link
               href={href}
               aria-current={pathname === href ? "page" : undefined}
-              className="inline-flex min-h-10 items-center underline-offset-4 hover:underline aria-[current=page]:underline"
+              className={pathname === href ? "button" : undefined}
             >
               {label}
             </Link>

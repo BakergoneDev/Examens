@@ -230,3 +230,26 @@ All 63 existing tests, ESLint, TypeScript and production build passed.
 Community matched the contract values on Anvil. The test accounts recorded 11 attempts, 10 wins, 1 claimed pass and 49 remaining passes.
 
 Desktop and mobile layouts were checked using browser simulation. BaseScan link generation was verified separately.
+
+## Issue #11 – December 25, 2026
+
+### Automated tests
+
+All 63 existing tests, ESLint, TypeScript and production build passed.
+
+### Browser tests
+
+| Test on local Anvil | Result |
+| --- | --- |
+| All six pages in light and dark mode | Passed |
+| VT323 and page layouts at 320, 390, 1024, 1366 and 1920 px | Passed |
+| Navigation labels on one line, including Community at 320 px | Passed |
+| Wallet connection, disconnection and network switching | Passed |
+| Rejected requests and error messages | Passed |
+| Faucet, cooldown and 5 BAKE burn | Passed |
+| Keyboard and touch controls | Passed |
+| Victory, defeat and win registration | Passed |
+| NFT claim, redemption and retained ownership | Passed |
+| Community statistics | Passed |
+
+Browser tests used local test accounts and simulated mobile controls. A game was won with 26 points.

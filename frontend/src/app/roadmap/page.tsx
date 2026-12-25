@@ -1,47 +1,45 @@
+import PageTitle from "@/components/layout/PageTitle";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = { title: "Roadmap | BakePass" };
 
 export default function RoadmapPage() {
   return (
-    <div className="space-y-6 py-6">
-      <h1 className="text-2xl font-bold">Roadmap</h1>
-
-      <section className="space-y-3">
-        <h2 className="text-xl font-bold">Completed</h2>
-        <h3 className="font-semibold">Sprint 1 – Foundation</h3>
-        <ul className="list-disc pl-5">
-          <li>BAKE token and faucet</li>
-          <li>Daily game attempts</li>
-          <li>Bread Catcher</li>
-        </ul>
-        <h3 className="font-semibold">Sprint 2 – Rewards</h3>
-        <ul className="list-disc pl-5">
-          <li>Win tracking</li>
-          <li>Golden Bread Pass</li>
-          <li>Bakery redemption</li>
-        </ul>
-      </section>
-
-      <section className="space-y-3">
-        <h2 className="text-xl font-bold">In progress</h2>
-        <h3 className="font-semibold">Sprint 3 – Website &amp; QA</h3>
-        <ul className="list-disc pl-5">
-          <li>Website content and design</li>
-          <li>Testing</li>
-          <li>Deployment and final presentation</li>
-        </ul>
-      </section>
-
-      <section className="space-y-3">
-        <h2 className="text-xl font-bold">Future ideas</h2>
-        <p>Just ideas for now. No promises.</p>
-        <ul className="list-disc pl-5">
-          <li>Seasonal bakery challenges.</li>
-          <li>Collectible bread-themed NFTs.</li>
-          <li>Loyalty rewards at participating bakeries.</li>
-        </ul>
-      </section>
+    <div className="scene arcade">
+      <PageTitle title="Roadmap" />
+      <div className="noticeboard">
+        <section>
+          <h2>Phase 1 – Opening the Bakery</h2>
+          <h3>Completed</h3>
+          <ul>
+            <li>BAKE token</li>
+            <li>Daily BAKE faucet</li>
+            <li>Bread Catcher</li>
+            <li>Golden Bread Pass</li>
+            <li>Community statistics</li>
+          </ul>
+        </section>
+        <section>
+          <h2>Phase 2 – Fresh out of the Oven</h2>
+          <h3>In progress</h3>
+          <ul>
+            <li>New pixel art experience</li>
+            <li>Mobile gameplay improvements</li>
+            <li>Public testnet launch</li>
+          </ul>
+        </section>
+        <section>
+          <h2>Phase 3 – What&apos;s Baking Next?</h2>
+          <h3>Future ideas</h3>
+          <ul>
+            <li>Seasonal game challenges</li>
+            <li>New bakery mini-games</li>
+            <li>Limited edition bread collectibles</li>
+            <li>Real-world bakery partnerships</li>
+          </ul>
+          <p>Just ideas for now. No promises.</p>
+        </section>
+      </div>
     </div>
   );
 }

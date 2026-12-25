@@ -1,6 +1,9 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { attemptPrice } from "@/lib/game-contract";
+import Icon from "@/components/layout/Icon";
+import WinProgress from "@/components/rewards/WinProgress";
+import { type ReactNode, useEffect, useRef, useState } from "react";
 import { useGame } from "@/hooks/useGame";
 import { useRequiredWins } from "@/hooks/useGoldenBreadPass";
 import {
@@ -8,12 +11,15 @@ import {
   breadHeight, breadWidth, duration, initialGame, step, targetScore,
 } from "@/lib/game";
 
-export default function BreadCatcher() {
+export default function BreadCatcher({ faucet }: { faucet: ReactNode }) {
   const [round, setRound] = useState(initialGame);
   const attempt = useGame(round.result === "won");
   const { data: requiredWins } = useRequiredWins();
   const game = attempt.started ? round : initialGame;
   const playing = attempt.started && !game.result;
+  const remaining = Math.ceil(duration - game.elapsed);
+  const minutes = Math.floor(remaining / 60);
+  const seconds = String(remaining % 60).padStart(2, "0");
   const direction = useRef(0);
 
   useEffect(() => {
@@ -61,64 +67,74 @@ export default function BreadCatcher() {
   }, [playing]);
 
   return (
-    <section aria-label="Bread Catcher" className="space-y-4">
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <h2 className="text-xl font-bold">Bread Catcher</h2>
-        <span>TIME {Math.ceil(duration - game.elapsed)}</span>
-        <span>SCORE {game.score}</span>
+    <div className="panels">
+      <div className="panel flex flex-col justify-between gap-3">
+        {faucet}
+        <div className="space-y-2">
+          <p>Golden Bread Pass</p>
+          {attempt.wins !== undefined && <WinProgress wins={attempt.wins} required={requiredWins} />}
+          <p>One attempt every 24 hours. Starting burns {attemptPrice}.</p>
+        </div>
       </div>
-      <svg viewBox={`0 0 ${boardWidth} ${boardHeight}`} aria-label="Game area" className="w-full bg-neutral-800">
-        {game.breads.map((bread, index) => (
-          <image key={index} href="/game/bread.svg" width={breadWidth} height={breadHeight}
-            x={Math.round(bread.x)} y={Math.round(bread.y)} />
-        ))}
-        {game.tnt.map((item, index) => (
-          <image key={index} href="/game/tnt.svg" width={breadWidth} height={breadHeight}
-            x={Math.round(item.x)} y={Math.round(item.y)} />
-        ))}
-        <image href="/game/basket.svg" width={basketWidth} height={basketHeight}
-          x={Math.round(game.basketX)} y={basketY} />
-      </svg>
-      {playing ? (
-        <div className="flex gap-4">
-          {[-1, 1].map(move => (
-            <button key={move} type="button" aria-label={move === -1 ? "Move left" : "Move right"}
-              className="button h-12 flex-1 touch-none select-none"
-              onPointerDown={event => {
-                event.currentTarget.setPointerCapture(event.pointerId);
-                direction.current = move;
-              }}
-              onLostPointerCapture={() => { direction.current = 0; }}>
-              {move === -1 ? "◀" : "▶"}
-            </button>
-          ))}
+      <section aria-label="Bread Catcher" className="game panel">
+        <h2><Icon name="gamepad" />Bread Catcher</h2>
+        <p>Survive {duration} seconds. Catch at least {targetScore} loaves. Avoid TNT.</p>
+        <div className="board">
+          <div className="flex justify-between">
+            <span>Score <b>{game.score}</b> / {targetScore}</span>
+            <span>Time <b>{minutes}:{seconds}</b></span>
+          </div>
+          <svg viewBox={`0 0 ${boardWidth} ${boardHeight}`} aria-label="Game area" className="w-full">
+            {game.breads.map((bread, index) => (
+              <image key={index} href="/game/bread.svg" width={breadWidth} height={breadHeight}
+                x={Math.round(bread.x)} y={Math.round(bread.y)} />
+            ))}
+            {game.tnt.map((item, index) => (
+              <image key={index} href="/game/tnt.svg" width={breadWidth} height={breadHeight}
+                x={Math.round(item.x)} y={Math.round(item.y)} />
+            ))}
+            <image href="/game/basket.svg" width={basketWidth} height={basketHeight}
+              x={Math.round(game.basketX)} y={basketY} />
+          </svg>
         </div>
-      ) : (
-        <div className="space-y-2" aria-live="polite">
-          {game.result && <p className="font-bold">{game.result === "won" ? "You won!" : "Game over."}</p>}
-          {attempt.wins !== undefined && (
-            <p>Wins: {attempt.wins.toString()}{requiredWins !== undefined && ` / ${requiredWins}`}</p>
-          )}
-          {game.result === "won" && !attempt.recorded && (
-            <button type="button" className="button" disabled={!attempt.canRecord}
-              onClick={() => attempt.submit("win")}>
-              {attempt.winLabel}
+        {playing ? (
+          <div className="movement flex items-center gap-3">
+            <span>Move basket</span>
+            {[-1, 1].map(move => (
+              <button key={move} type="button" aria-label={move === -1 ? "Move left" : "Move right"}
+                aria-keyshortcuts={move === -1 ? "ArrowLeft" : "ArrowRight"}
+                className="button secondary h-12 flex-1 touch-none select-none"
+                onPointerDown={event => {
+                  event.currentTarget.setPointerCapture(event.pointerId);
+                  direction.current = move;
+                }}
+                onLostPointerCapture={() => { direction.current = 0; }}>
+                {move === -1 ? "←" : "→"}
+              </button>
+            ))}
+          </div>
+        ) : (
+          <div className="space-y-2" aria-live="polite">
+            {game.result && <p className="font-bold">{game.result === "won" ? "You won!" : "Game over."}</p>}
+            {game.result === "won" && !attempt.recorded && (
+              <button type="button" className="button" disabled={!attempt.canRecord}
+                onClick={() => attempt.submit("win")}>
+                {attempt.winLabel}
+              </button>
+            )}
+            {attempt.recorded && <p>Win recorded.</p>}
+            {attempt.message && <p>{attempt.message}</p>}
+            {attempt.error && <p role="alert">{attempt.error}</p>}
+            <button type="button" className="button" disabled={!attempt.canSubmit}
+              onClick={() => {
+                setRound(initialGame);
+                attempt.submit("start");
+              }}>
+              {attempt.label}
             </button>
-          )}
-          {attempt.recorded && <p>Win recorded.</p>}
-          <p>Survive {duration} seconds. Catch at least {targetScore} loaves. Avoid TNT.</p>
-          <p>One attempt every 24 hours. Starting burns 5 BAKE.</p>
-          {attempt.message && <p>{attempt.message}</p>}
-          {attempt.error && <p role="alert">{attempt.error}</p>}
-          <button type="button" className="button" disabled={!attempt.canSubmit}
-            onClick={() => {
-              setRound(initialGame);
-              attempt.submit("start");
-            }}>
-            {attempt.label}
-          </button>
-        </div>
-      )}
-    </section>
+          </div>
+        )}
+      </section>
+    </div>
   );
 }

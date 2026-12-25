@@ -16,14 +16,14 @@ export default function BakeryRedemption({ supply, ready, redeem }: Props) {
   const pass = usePassDetails(valid ? id : 0n);
 
   return (
-    <section className="space-y-3 py-4">
-      <h2 className="text-xl font-bold">Bakery redemption</h2>
+    <section className="space-y-2 pt-2">
+      <h2>Bakery redemption</h2>
 
       <label className="block" htmlFor="pass-id">Pass ID</label>
       <input
         id="pass-id"
         inputMode="numeric"
-        className="rounded border px-3 py-2"
+        className="w-24 max-w-full border-2 px-3 py-2"
         value={value}
         disabled={!ready}
         onChange={event => setValue(event.target.value)}

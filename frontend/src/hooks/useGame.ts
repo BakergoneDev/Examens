@@ -4,7 +4,7 @@ import { useEffect, useRef } from "react";
 import { isAddressEqual, TransactionReceiptNotFoundError } from "viem";
 import { useConnection, useReadContracts, useWriteContract } from "wagmi";
 import { bakeTokenAbi, getBakeTokenAddress, getFaucetErrorMessage } from "@/lib/bake-token";
-import { attemptCost, gameAbi, gameAddress } from "@/lib/game-contract";
+import { attemptCost, attemptPrice, gameAbi, gameAddress } from "@/lib/game-contract";
 import { network } from "@/lib/network";
 import { useBakeReceipt, useCooldown } from "./useBakeToken";
 
@@ -63,7 +63,7 @@ export function useGame(won: boolean) {
   const canRecord = ready && started && won && !recorded;
 
   if (!message && cooldown) message = `Next attempt: ${new Date(Number(next) * 1000).toLocaleString()}`;
-  else if (!message && balance < attemptCost) message = "You need 5 BAKE to play.";
+  else if (!message && balance < attemptCost) message = `You need ${attemptPrice} to play.`;
 
   const canSubmit = ready && !message;
 
@@ -102,7 +102,7 @@ export function useGame(won: boolean) {
     }
   }
 
-  const startLabel = needsApproval && !message ? "Approve 5 BAKE" : "Start game (5 BAKE)";
+  const startLabel = needsApproval && !message ? `Approve ${attemptPrice}` : `Start game (${attemptPrice})`;
   const label = win.isIdle && pendingLabel ? pendingLabel : startLabel;
   const winLabel = !win.isIdle && pendingLabel ? pendingLabel : "Record win";
 

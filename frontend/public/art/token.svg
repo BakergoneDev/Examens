@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 67 22" shape-rendering="crispEdges">
+  <defs>
+    <linearGradient id="crust" x2="0" y2="1">
+      <stop stop-color="#fff5c3"/><stop offset=".5" stop-color="#ffdf88"/>
+      <stop offset=".5" stop-color="#ffbf48"/><stop offset="1" stop-color="#ff9e31"/>
+    </linearGradient>
+    <g id="title" fill-rule="evenodd">
+      <path transform="translate(2 2)" d="M0 0h12v4H8v12H4V4H0Z"/>
+      <path transform="translate(15 2)" d="M2 4h7v1h1v1h1v8h-1v1H9v1H2v-1H1v-1H0V6h1V5h1ZM4 7v6h3V7Z"/>
+      <path transform="translate(28 2)" d="M0 0h4v8h1V7h1V6h1V4h4v3h-1v1H9v1H8v2h1v1h1v1h1v3H7v-2H6v-1H5v-1H4v4H0Z"/>
+      <path transform="translate(41 2)" d="M2 4h7v1h1v1h1v6H4v1h6v3H2v-1H1v-1H0V6h1V5h1Zm2 3v2h3V7Z"/>
+      <path transform="translate(54 2)" d="M0 4h9v1h1v1h1v10H7V7H4v9H0Z"/>
+    </g>
+  </defs>
+  <use href="#title" y="2" stroke="#35130e" stroke-width="4"/>
+  <use href="#title" stroke="#35130e" stroke-width="4"/>
+  <use href="#title" y="2" fill="#752715"/>
+  <use href="#title" y="1" fill="#c45314"/>
+  <use href="#title" fill="url(#crust)"/>
+</svg>

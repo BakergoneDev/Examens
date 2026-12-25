@@ -383,3 +383,50 @@ I also added a roadmap with what I've finished so far and a few ideas for the fu
 357 requests from the same user. I knew I’d forgotten a cooldown somewhere.
 
 </details>
+
+<details>
+<summary><strong>Issue #11 – Design and responsiveness</strong></summary>
+
+### December 24, 2026 – Design and responsiveness
+
+![Issue #11 in progress](screenshots/issue-11/board-in-progress.png)
+
+I've spent quite a few days looking at a white website with black text. It was finally time to make it look like a bakery.
+
+I went with a 90s pixel art style and used VT323 across all six pages.
+
+![Home in light mode](screenshots/issue-11/home-light.png)
+
+I tried a few different colours for dark mode. I originally went with brown because of the bakery theme, but I ended up liking purple more.
+
+![Home in dark mode](screenshots/issue-11/home-dark.png)
+
+Bread Catcher got its own arcade-style panels. I kept the original game mechanics and added little loaves of bread to show the player's progress.
+
+![Bakery](screenshots/issue-11/bakery.png)
+
+The Token page became a recipe book, Community got a scoreboard and Roadmap became a bakery noticeboard.
+
+![Token](screenshots/issue-11/token.png)
+
+![Community](screenshots/issue-11/community.png)
+
+![Rewards](screenshots/issue-11/rewards.png)
+
+![Roadmap](screenshots/issue-11/roadmap.png)
+
+One small problem was the wallet menu covering the network button and error messages. I adjusted the layout so both remain visible.
+
+![Bakery on mobile](screenshots/issue-11/bakery-mobile.png)
+
+![Issue #11 in review](screenshots/issue-11/board-in-review.png)
+
+![Issue #11 done](screenshots/issue-11/board-done.png)
+
+I thought “one pixel left” was about the play button.
+
+Turns out that’s how much of the bed my dog left me.
+
+![Responsive nightmares](screenshots/issue-11/responsive-nightmares.gif)
+
+</details>

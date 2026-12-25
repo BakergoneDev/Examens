@@ -17,7 +17,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           <div className="flex min-h-dvh flex-col">
             <a href="#main-content" className="skip-link">Skip to content</a>
             <Header />
-            <main id="main-content" tabIndex={-1} className="mx-auto w-full max-w-6xl flex-1 px-4 sm:px-6">
+            <main id="main-content" tabIndex={-1} className="min-w-0 flex-1">
               {children}
             </main>
             <Footer />

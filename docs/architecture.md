@@ -18,6 +18,7 @@ Examens/
 │
 ├── frontend/                 # Website and game
 │   ├── public/
+│   │   ├── art/              # Pixel artwork, icons, VT323 and its licence
 │   │   └── game/             # Basket, bread and TNT graphics
 │   ├── src/
 │   │   ├── app/              # Pages and shared layout
@@ -44,12 +45,16 @@ The frontend is built with Next.js, React, TypeScript and Tailwind CSS. Wagmi an
 | -------------------- | --------------------------------------------- |
 | Header.tsx           | Home link, navigation and wallet controls.    |
 | Navigation.tsx       | Page links and active page indicator.         |
+| ThemeToggle.tsx      | Switch and remember the selected theme.       |
+| PageTitle.tsx        | Display pixel art page titles.                |
+| Icon.tsx             | Reusable pixel icons.                         |
 | Footer.tsx           | Shared footer.                                |
 | WalletProvider.tsx   | Wagmi and React Query setup.                  |
 | WalletConnection.tsx | Wallet connection and network switching.      |
 | TokenBalance.tsx     | BAKE balance.                                 |
 | Faucet.tsx           | BAKE claims, cooldown and transaction status. |
 | BreadCatcher.tsx     | Gameplay, results, win registration and progress. |
+| WinProgress.tsx      | Show recorded wins and remaining progress.    |
 | GoldenBreadPass.tsx  | Progress, NFT claims, ownership and redemption status. |
 | BakeryRedemption.tsx | Pass verification and bakery redemption.     |
 | CommunityStats.tsx   | Official attempts, recorded wins and pass statistics. |

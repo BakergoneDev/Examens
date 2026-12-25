@@ -1,5 +1,6 @@
 "use client";
 
+import Icon from "@/components/layout/Icon";
 import { useRef } from "react";
 import { useConnect, useConnection, useDisconnect, useSwitchChain } from "wagmi";
 import { network } from "@/lib/network";
@@ -48,39 +49,36 @@ export default function WalletConnection() {
     );
   }
 
+  const address = connection.address;
+  const icon = <Icon name="wallet" />;
+
   return (
-    <section aria-label="Wallet" className="min-w-0 max-w-full justify-self-end space-y-2 text-right sm:max-w-md">
-      {(connection.isConnected || connection.isReconnecting) && (
-        <div aria-live="polite" className="space-y-1 text-sm">
-          {connection.isConnected ? (
-            <>
-              <p aria-label="Connected wallet" className="break-all font-mono text-xs">{connection.address}</p>
-              <p>{wrongNetwork ? "Wrong network." : network.name}</p>
-            </>
-          ) : (
-            <p>Reconnecting wallet…</p>
-          )}
-        </div>
-      )}
-      <div className="flex flex-wrap justify-end gap-2">
-        {connection.isConnected ? (
-          <>
-            {wrongNetwork && (
-              <button type="button" className="button" disabled={busy} onClick={switchNetwork}>
-                {switchChain.isPending ? "Check your wallet…" : `Switch to ${network.name}`}
-              </button>
-            )}
+    <section aria-label="Wallet" className="wallet">
+      {connection.isConnected && address ? (
+        <details>
+          <summary className="button">
+            {icon}{address.slice(0, 6)}…{address.slice(-4)}
+          </summary>
+          <div className="panel space-y-2">
+            <p aria-label="Connected wallet" className="break-all">{address}</p>
+            <p>{wrongNetwork ? "Wrong network." : network.name}</p>
             <button type="button" className="button" disabled={busy} onClick={disconnectWallet}>
               {disconnect.isPending ? "Disconnecting…" : "Disconnect"}
             </button>
-          </>
-        ) : (
-          <button type="button" className="button" disabled={busy || connection.isReconnecting} onClick={connectWallet}>
-            {connect.isPending ? "Connecting…" : "Connect wallet"}
-          </button>
-        )}
-      </div>
-      {error && <p role="alert" className="text-sm">{getWalletErrorMessage(error, network.name)}</p>}
+          </div>
+        </details>
+      ) : (
+        <button type="button" className="button" disabled={busy || connection.isReconnecting} onClick={connectWallet}>
+          {icon}
+          {connection.isReconnecting ? "Reconnecting wallet…" : connect.isPending ? "Connecting…" : "Connect wallet"}
+        </button>
+      )}
+      {wrongNetwork && (
+        <button type="button" className="button" disabled={busy} onClick={switchNetwork}>
+          {switchChain.isPending ? "Check your wallet…" : `Switch to ${network.name}`}
+        </button>
+      )}
+      {error && <p role="alert">{getWalletErrorMessage(error, network.name)}</p>}
     </section>
   );
 }
