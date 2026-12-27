@@ -61,7 +61,6 @@ export function useBakeToken() {
   const ownClaim = enabled && write.variables?.account === account;
 
   function claim() {
-    // Skydd mot dubbelklick
     if (!action.canClaim || lock.current || !address || !account) return;
     lock.current = true;
     write.mutate({
@@ -77,14 +76,16 @@ export function useBakeToken() {
   }
 
   let error = getFaucetErrorMessage(write.error) ?? action.error;
-  if (receipt.failureReason) {
-    error = receipt.failureReason instanceof TransactionReceiptNotFoundError
+  if (receipt.failureReason || receipt.fetchStatus === "paused") {
+    error = receipt.fetchStatus !== "paused" &&
+      receipt.failureReason instanceof TransactionReceiptNotFoundError
       ? "Waiting for transaction confirmation."
       : "Network error. Waiting for transaction confirmation.";
   }
 
   return {
     ...action,
+    busy: ownClaim && action.busy,
     claim,
     enabled,
     balance,

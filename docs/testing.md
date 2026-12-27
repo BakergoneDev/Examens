@@ -253,3 +253,42 @@ All 63 existing tests, ESLint, TypeScript and production build passed.
 | Community statistics | Passed |
 
 Browser tests used local test accounts and simulated mobile controls. A game was won with 26 points.
+
+## Issue #12 – December 26, 2026
+
+### Automated tests
+
+| Test | Result |
+| --- | --- |
+| Foundry | 38/38 passed |
+| Frontend unit tests | 18/18 passed |
+| Route tests | 7/7 passed |
+| Anvil integration | 1/1 passed |
+| TypeScript | Passed |
+| ESLint | Passed |
+| Production build | Passed |
+
+The delayed frame regression test failed before the timer fix and passed afterwards. The game also finished after 60 seconds at a simulated 10 FPS.
+
+### Browser tests
+
+| Test on local Anvil | Result |
+| --- | --- |
+| Wallet connection and network switching | Passed |
+| Faucet, approval, burn and cooldown | Passed |
+| Rejected transactions and double-click protection | Passed |
+| Wallet changes and network interruptions | Passed |
+| Keyboard and mobile controls | Passed |
+| Interrupted games and previous wins | Passed |
+| Victory, defeat and win registration | Passed |
+| NFT claim, verification and redemption | Passed |
+| Community statistics | Passed |
+| Navigation, FAQ and both themes | Passed |
+
+Mobile controls were tested in a simulated mobile environment.
+
+Background positioning was checked across all six pages in both themes, with the wallet disconnected, connected and on the wrong network.
+
+Nine wins were prepared on Anvil. The tenth game was won with 23 points. The player claimed pass #1 and kept it after the bakery redeemed it.
+
+Community showed 10 attempts, 10 wins, 1 claimed pass and 49 remaining passes.

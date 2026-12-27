@@ -36,8 +36,14 @@ contract GameTest is Test {
         token.approve(address(game), 5 ether);
         vm.expectPartialRevert(IERC20Errors.ERC20InsufficientBalance.selector);
         game.startAttempt();
+
         assertEq(game.nextAttempt(player), 0);
+        assertEq(game.totalAttempts(), 0);
         assertEq(token.allowance(player, address(game)), 5 ether);
+
+        vm.warp(block.timestamp + game.GAME_DURATION());
+        vm.expectRevert(Game.NoEligibleAttempt.selector);
+        game.recordWin();
     }
 
     function testMissingAllowance() public {

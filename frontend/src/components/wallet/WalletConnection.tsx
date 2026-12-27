@@ -49,30 +49,22 @@ export default function WalletConnection() {
     );
   }
 
-  const address = connection.address;
-  const icon = <Icon name="wallet" />;
+  let label = connection.isConnected ? "Disconnect Wallet" : "Connect Wallet";
+  if (connection.isReconnecting) label = "Reconnecting wallet…";
+  else if (connect.isPending) label = "Connecting…";
+  else if (disconnect.isPending) label = "Disconnecting…";
 
   return (
     <section aria-label="Wallet" className="wallet">
-      {connection.isConnected && address ? (
-        <details>
-          <summary className="button">
-            {icon}{address.slice(0, 6)}…{address.slice(-4)}
-          </summary>
-          <div className="panel space-y-2">
-            <p aria-label="Connected wallet" className="break-all">{address}</p>
-            <p>{wrongNetwork ? "Wrong network." : network.name}</p>
-            <button type="button" className="button" disabled={busy} onClick={disconnectWallet}>
-              {disconnect.isPending ? "Disconnecting…" : "Disconnect"}
-            </button>
-          </div>
-        </details>
-      ) : (
-        <button type="button" className="button" disabled={busy || connection.isReconnecting} onClick={connectWallet}>
-          {icon}
-          {connection.isReconnecting ? "Reconnecting wallet…" : connect.isPending ? "Connecting…" : "Connect wallet"}
-        </button>
-      )}
+      <button
+        type="button"
+        className="button"
+        disabled={busy || connection.isReconnecting}
+        onClick={connection.isConnected ? disconnectWallet : connectWallet}
+      >
+        <Icon name="wallet" />
+        {label}
+      </button>
       {wrongNetwork && (
         <button type="button" className="button" disabled={busy} onClick={switchNetwork}>
           {switchChain.isPending ? "Check your wallet…" : `Switch to ${network.name}`}

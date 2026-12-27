@@ -23,20 +23,37 @@ test("missed bread gives no points", () => {
 });
 
 test("14 points loses after 60 seconds", () => {
-  const game = step({ ...initialGame, score: 14 }, 0, 60);
+  const game = step({ ...initialGame, score: 14, nextDrop: 61 }, 0, 60);
+  assert.equal(game.elapsed, 60);
   assert.equal(game.result, "lost");
 });
 
-test("15 points wins only after 60 seconds", () => {
-  const game = step({ ...initialGame, score: 15 }, 0, 59);
+test("15 points wins only after 60 seconds at 10 FPS", () => {
+  let game = { ...initialGame, score: 15, nextDrop: 61 };
+
+  for (let frame = 0; frame < 599; frame++) {
+    game = step(game, 0, 0.1);
+  }
+
   assert.equal(game.result, "");
-  assert.equal(step(game, 0, 1).result, "won");
+
+  game = step(game, 0, 0.1);
+  assert.equal(game.elapsed, 60);
+  assert.equal(game.result, "won");
 });
 
 test("hitting TNT immediately ends the game", () => {
   const tnt = [{ x: initialGame.basketX, y: justAboveBasket }];
   const game = step({ ...initialGame, tnt, score: 15 }, 0, 0.05);
   assert.equal(game.result, "lost");
+});
+
+test("a delayed frame cannot skip gameplay", () => {
+  const tnt = [{ x: initialGame.basketX, y: basketY - breadHeight - 25 }];
+  const game = step({ ...initialGame, elapsed: 59, score: 15, tnt, nextDrop: 2 }, 0, 1);
+
+  assert.equal(game.result, "lost");
+  assert.ok(game.elapsed < 60);
 });
 
 test("fall speed increases every 15 seconds", () => {

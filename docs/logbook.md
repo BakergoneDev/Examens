@@ -430,3 +430,30 @@ Turns out that’s how much of the bed my dog left me.
 ![Responsive nightmares](screenshots/issue-11/responsive-nightmares.gif)
 
 </details>
+
+<details>
+<summary><strong>Issue #12 – Test the complete application</strong></summary>
+
+### December 26, 2026 – Testing BakePass
+
+![Issue #12 in progress](screenshots/issue-12/board-in-progress.png)
+
+I found a way to make Bread Catcher easier without actually getting better at it.
+
+If the browser slowed down, the timer kept going while the bread and TNT barely moved. I fixed that and added a test to make sure it doesn't happen again.
+
+I also fixed two small issues with the faucet when switching wallets or losing the network connection.
+
+I simplified the home page, moved the story to Community and shortened the roadmap. I also replaced the wallet dropdown with a single button.
+
+Everything looked fine until I connected my wallet to the wrong network. Suddenly, the whole bakery was jumping up and down when I changed pages. It turned out the background positioning depended on the page height, so I changed how it was positioned.
+
+The final test run ended with 23 points, a tenth win and a Golden Bread Pass that was successfully redeemed.
+
+![Issue #12 in review](screenshots/issue-12/board-in-review.png)
+
+![Issue #12 done](screenshots/issue-12/board-done.png)
+
+![My Hero](screenshots/issue-12/my-hero.gif)
+
+</details>

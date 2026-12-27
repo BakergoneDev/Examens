@@ -111,6 +111,10 @@ contract GoldenBreadPassTest is Test {
         assertEq(pass.ownerOf(1), player);
         assertEq(pass.passOf(player), 1);
         assertEq(pass.totalClaimed(), 1);
+
+        vm.prank(player);
+        vm.expectRevert(GoldenBreadPass.AlreadyClaimed.selector);
+        pass.claimPass();
     }
 
     function testUnauthorizedRedemption() public {

@@ -27,16 +27,22 @@ export function moveBasket(x: number, distance: number) {
   return Math.max(0, Math.min(x + distance, boardWidth - basketWidth));
 }
 
-// Snabbare var 15:e sekund
 export function fallSpeed(elapsed: number) {
   return 130 + Math.floor(elapsed / 15) * 40;
 }
 
 export function step(game: typeof initialGame, direction: number, seconds: number): typeof initialGame {
-  if (game.result) return game;
+  const end = Math.min(duration, game.elapsed + seconds);
 
-  const elapsed = Math.min(duration, game.elapsed + seconds);
-  const delta = Math.min(elapsed - game.elapsed, 0.05);
+  while (game.elapsed < end && !game.result) {
+    game = advance(game, direction, Math.min(end, game.elapsed + 0.05));
+  }
+
+  return game;
+}
+
+function advance(game: typeof initialGame, direction: number, elapsed: number): typeof initialGame {
+  const delta = elapsed - game.elapsed;
   const basketX = moveBasket(game.basketX, direction * basketSpeed * delta);
   const distance = fallSpeed(game.elapsed) * delta;
   const breads: Drop[] = [];
