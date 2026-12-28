@@ -457,3 +457,38 @@ The final test run ended with 23 points, a tenth win and a Golden Bread Pass tha
 ![My Hero](screenshots/issue-12/my-hero.gif)
 
 </details>
+
+<details>
+<summary><strong>Issue #13 – Deploy and prepare final delivery</strong></summary>
+
+### December 28, 2026 – Moving to Base Sepolia
+
+![Issue #13 in progress](screenshots/issue-13/board-in-progress.png)
+
+I created three separate test accounts for BakePass. One for deploying the contracts, one for the bakery and one for the player.
+
+After more than two weeks of testing on Anvil, it was finally time to deploy everything to Base Sepolia.
+
+I deployed BakeToken first, followed by Game and GoldenBreadPass. All three contracts were verified on BaseScan.
+
+I then connected the local frontend to the deployed contracts and tested both MetaMask accounts separately.
+
+The BakeToken contract held 10,000 BAKE in the faucet reserve. I had 50 passes ready to go and absolutely no customers.
+
+![Issue #13 in review](screenshots/issue-13/board-in-review.png)
+
+![Issue #13 done](screenshots/issue-13/board-done.png)
+
+After 13 years of working as a baker, I never thought I would end up writing smart contracts and building a game about catching bread.
+
+I'm proud of how far I've come and how much I've learned throughout this project. It feels good to bring a little piece of my old profession into my new one.
+
+From baking bread to burning tokens.
+
+
+Thanks for following along! 🍞
+
+![Sprint 3 – BakePass project complete](screenshots/issue-13/sprint-3-bakepass-project-complete.gif)
+
+</details>
+

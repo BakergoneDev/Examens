@@ -69,3 +69,16 @@ Foundry handles contract development and testing. Anvil runs the local blockchai
 | BakeToken.sol | Minting, burning, faucet and supply cap. |
 | Game.sol      | 5 BAKE per attempt, 24-hour cooldown, wins and community counters. |
 | GoldenBreadPass.sol | NFT claims, eligibility, supply limit, pass lookup, blocked transfers and one-time bakery redemption. |
+
+
+### Contract Integration
+
+BakeToken holds the faucet reserve. Players can claim 5 BAKE every 24 hours.
+
+Players approve Game to burn 5 BAKE when starting an official attempt. Game tracks attempts, cooldowns and recorded wins.
+
+GoldenBreadPass reads the player's wins from Game. After 10 recorded wins, the player can claim a non-transferable NFT. Only 50 passes are available.
+
+Only the authorized bakery wallet can redeem a pass. Each pass can be redeemed once, and the player keeps the NFT after redemption.
+
+Bread Catcher runs in the browser. The contracts enforce the game and reward restrictions but cannot verify the actual gameplay.

@@ -17,9 +17,9 @@ export default function RoadmapPage() {
           </ul>
         </section>
         <section>
-          <h2>Coming next</h2>
+          <h2>Base Sepolia</h2>
           <ul>
-            <li>Base Sepolia launch</li>
+            <li>Contracts deployed and verified</li>
           </ul>
         </section>
         <section>

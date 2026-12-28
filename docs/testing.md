@@ -289,6 +289,60 @@ Mobile controls were tested in a simulated mobile environment.
 
 Background positioning was checked across all six pages in both themes, with the wallet disconnected, connected and on the wrong network.
 
-Nine wins were prepared on Anvil. The tenth game was won with 23 points. The player claimed pass #1 and kept it after the bakery redeemed it.
+Nine wins were simulated on Anvil to test the NFT reward flow.
+The tenth game was won with 23 points.
+The player claimed pass #1 and kept it after the bakery redeemed it.
 
 Community showed 10 attempts, 10 wins, 1 claimed pass and 49 remaining passes.
+
+## Issue #13 – December 28, 2026
+
+### Automated tests
+
+| Test | Result |
+| --- | --- |
+| Clean installation with npm ci | Passed |
+| npm audit | 0 vulnerabilities reported |
+| Foundry | 38/38 passed |
+| Frontend unit tests | 18/18 passed |
+| Route tests | 7/7 passed |
+| Anvil integration | 1/1 passed |
+| TypeScript | Passed |
+| ESLint | Passed |
+| Production build | Passed |
+
+Next.js and eslint-config-next were updated from 16.5.1 to 16.5.3.
+
+### Base Sepolia
+
+All three contracts were deployed and verified on BaseScan.
+
+| Read-only check | Result |
+| --- | --- |
+| Deployed contract code | Passed |
+| Contract addresses and connections | Passed |
+| Token ownership and bakery authorization | Passed |
+| Initial faucet reserve of 10,000 BAKE | Passed |
+| Token supply cap and cooldowns | Passed |
+| Game cost and duration | Passed |
+| NFT eligibility and supply limit | Passed |
+| Unauthorized minting and redemption simulations | Passed |
+
+### Manual tests
+
+| Local frontend with MetaMask on Base Sepolia | Result |
+| --- | --- |
+| Wallet connection and disconnection | Passed |
+| Network switching | Passed |
+| Player and bakery accounts tested separately | Passed |
+| Token information and BaseScan links | Passed |
+| Faucet status and balance | Passed |
+| Community statistics | Passed |
+| Rewards and bakery redemption visibility | Passed |
+
+The complete NFT claim and redemption flow was previously tested on local Anvil during Issue #12.
+
+### Known limitations
+
+- Game results are submitted by the browser and can be manipulated.
+- One person can use multiple wallets.
