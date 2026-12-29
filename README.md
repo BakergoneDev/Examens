@@ -8,6 +8,12 @@ After 10 recorded wins, players can claim a Golden Bread Pass. Only 50 passes ar
 
 Testnet only. No actual bread or financial value.
 
+## Live Demo
+
+[Play BakePass](https://bakepass.vercel.app/)
+
+Network: Base Sepolia
+
 ## Smart Contracts
 
 Deployed and verified on Base Sepolia.
